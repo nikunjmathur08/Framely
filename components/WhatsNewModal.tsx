@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 
 // Bump this string whenever you ship new features — the modal will re-show for every user.
-const WHATS_NEW_VERSION = "v1.2.0";
+const WHATS_NEW_VERSION = "v1.3.0";
 const STORAGE_KEY = "framely_whats_new_seen";
 
 interface Feature {
@@ -19,19 +19,34 @@ interface Feature {
 
 const FEATURES: Feature[] = [
   {
-    title: "Smart Search with Live Suggestions",
+    title: "Featured Titles Carousel",
     description:
-      "Start typing in the search bar and instantly see matching titles with posters, year and type.",
+      "Browse up to 6 featured movies and shows in the banner with arrows, slide indicators, trailer previews, and keyboard navigation.",
   },
   {
-    title: "Cast Section in Movie Details",
+    title: "Faster Images & Complete Title Logos",
     description:
-      "Open any title's detail view to see the full cast with profile photos, actor names and character names.",
+      "Banners, cards, and search thumbnails now load right-sized images, and title logos appear across every row — even as you scroll further right.",
   },
   {
-    title: "Continue Watching: Easier Removal",
+    title: "Refreshed Continue Watching",
     description:
-      "The remove (x) button is now always visible on mobile and has a larger hit area on all devices.",
+      "Cards now feature title logos, show episode and time-left progress directly in a corner badge, add scroll arrows, and reveal controls only on the hovered card.",
+  },
+  {
+    title: "Live TV & Public IPTV Channels",
+    description:
+      "Stream live TV and explore global public IPTV channels with search, category, and country filters.",
+  },
+  {
+    title: "New Anime Section",
+    description:
+      "Discover trending, top-rated, and animated movies in a dedicated Anime tab with poster-style cards.",
+  },
+  {
+    title: "Installable App (PWA)",
+    description:
+      "Install Framely to your device with built-in caching for quicker repeat visits.",
   },
 ];
 
