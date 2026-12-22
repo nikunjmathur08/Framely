@@ -3,7 +3,6 @@ import { RowProps } from "../types";
 import MovieCard from "./MovieCard";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Skeleton from "./Skeleton";
-import { motion } from "framer-motion";
 
 const Row: React.FC<RowProps> = ({
   title,
@@ -37,17 +36,13 @@ const Row: React.FC<RowProps> = ({
   const sectionId = `row-${title.toLowerCase().replace(/[^a-z0-9]/g, "-")}`;
 
   return (
-    <motion.section
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-100px" }}
-      transition={{ type: "spring", bounce: 0, duration: 0.5 }}
-      className="h-fit px-4 md:px-14 mb-4 sm:mb-6 group relative pointer-events-none"
+    <section
+      className="row-section h-fit px-4 md:px-14 mb-5 sm:mb-7 group relative"
       aria-labelledby={sectionId}
     >
       <h2 
         id={sectionId}
-        className="w-auto cursor-pointer text-[13px] sm:text-sm md:text-[25px] font-semibold text-[#e5e5e5] hover:text-white transition duration-200 mb-2 sm:mb-3 pointer-events-auto inline-flex items-center gap-1 group/title"
+        className="w-auto cursor-pointer text-base sm:text-lg md:text-[25px] font-semibold text-[#e5e5e5] hover:text-white transition duration-200 mb-2 sm:mb-3 pointer-events-auto inline-flex items-center gap-1 group/title"
       >
         {title}
       </h2>
@@ -61,23 +56,17 @@ const Row: React.FC<RowProps> = ({
         />
         <div
           ref={rowRef}
-          className="flex items-center space-x-1 md:space-x-2 overflow-x-scroll scrollbar-hide px-1 md:px-2 pointer-events-none"
-          style={{
-            scrollBehavior: "smooth",
-            overflowY: "visible",
-            paddingTop: "100px",
-            paddingBottom: "160px",
-            marginTop: "-100px",
-            marginBottom: "-160px",
-          }}
+          className="row-scroll-container flex items-center space-x-2 overflow-x-auto scrollbar-hide px-1 md:px-2"
         >
           {loading
             ? Array.from({ length: 8 }).map((_, i) => (
                 <div key={i} className="pointer-events-auto">
                   <Skeleton
-                    className={`min-w-[160px] md:min-w-[240px] ${
-                      isLargeRow ? "h-[240px]" : "h-[90px] sm:h-[110px] md:h-[145px]"
-                    }`}
+                    className={
+                      isLargeRow
+                        ? "min-w-[155px] sm:min-w-[180px] h-[232px] sm:h-[270px]"
+                        : "min-w-[200px] sm:min-w-[220px] md:min-w-[260px] h-[120px] sm:h-[132px] md:h-[160px]"
+                    }
                   />
                 </div>
               ))
@@ -101,7 +90,7 @@ const Row: React.FC<RowProps> = ({
           onClick={() => handleClick("right")}
         />
       </div>
-    </motion.section>
+    </section>
   );
 };
 

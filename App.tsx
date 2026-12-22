@@ -1,6 +1,6 @@
-import React, { Suspense, lazy } from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import ErrorBoundary from './components/ErrorBoundary';
 import MoreInfoModal from './components/MoreInfoModal';
 import Home from './pages/Home';
@@ -28,8 +28,7 @@ const PageWrapper: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <motion.div
     initial={{ opacity: 0 }}
     animate={{ opacity: 1 }}
-    exit={{ opacity: 0 }}
-    transition={{ type: 'spring', bounce: 0, duration: 0.3 }}
+    transition={{ duration: 0.18, ease: 'easeOut' }}
   >
     {children}
   </motion.div>
@@ -39,12 +38,15 @@ const App: React.FC = () => {
   const location = useLocation();
   usePopupBlocker();
 
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
+
   return (
     <ErrorBoundary>
       <div className="app bg-[#141414] min-h-screen text-white" style={{ overflowX: 'clip' }}>
         <Suspense fallback={<PageLoader />}>
-          <AnimatePresence mode="wait">
-            <Routes location={location} key={location.pathname}>
+          <Routes location={location} key={location.pathname}>
               {/* Main navigation routes */}
               <Route path="/" element={<PageWrapper><Home /></PageWrapper>} />
               <Route path="/tv-shows" element={<PageWrapper><Browse category="tv" /></PageWrapper>} />
@@ -71,7 +73,6 @@ const App: React.FC = () => {
               {/* Test route for error page preview - remove in production if needed */}
               <Route path="/test-error" element={<PageWrapper><TestError /></PageWrapper>} />
             </Routes>
-          </AnimatePresence>
         </Suspense>
         <MoreInfoModal />
       </div>

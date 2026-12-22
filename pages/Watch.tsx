@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react'
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { ArrowLeft, Star, Calendar, Clock, ChevronDown } from 'lucide-react';
 import { motion } from 'framer-motion';
+import http from 'axios';
 import axios, { requests, TMDB_GENRES } from '../services/tmdb';
 import { TvShowDetails, Movie, Season } from '../types';
 import ProtectedIframe from '../components/ProtectedIframe';
@@ -124,12 +125,43 @@ const Watch: React.FC = () => {
     setHideAdBlockerModal,
     preferredPlayer,
     setPreferredPlayer,
+    movieData,
+    animeCatalog,
+    myList,
+    watchHistory,
   } = useAppStore();
 
   const mediaType = type === 'tv' ? 'tv' : 'movie';
   const isAnime = location.pathname.startsWith('/watch/anime/');
   const playerFrameRef = useRef<HTMLIFrameElement>(null);
   const historyKey = `framely:${isAnime ? 'anime:' : ''}${mediaType}:${id || ''}`;
+
+  // Use any already-loaded copy of this title so the heading renders immediately
+  // even while full details are fetching or if TMDB is slow/unreachable.
+  const cachedMovie = useMemo(() => {
+    const numericId = Number(id);
+    if (!numericId) return null;
+    const fromHistory = watchHistory[historyKey]?.movie || (id ? watchHistory[id]?.movie : undefined);
+    if (fromHistory && (fromHistory.title || fromHistory.name || fromHistory.original_name)) {
+      return fromHistory;
+    }
+    const pool = [
+      ...movieData.trending,
+      ...movieData.upcoming,
+      ...movieData.topRated,
+      ...movieData.hindi,
+      ...movieData.action,
+      ...movieData.horror,
+      ...movieData.comedy,
+      ...movieData.romance,
+      ...movieData.documentaries,
+      ...animeCatalog.trending,
+      ...animeCatalog.topRated,
+      ...animeCatalog.movies,
+      ...myList,
+    ];
+    return pool.find((m) => m.id === numericId && (m.media_type ? m.media_type === mediaType : true)) || null;
+  }, [id, historyKey, mediaType, watchHistory, movieData, animeCatalog, myList]);
 
   // Compute SEO data based on loaded details
   const seoData = useMemo(() => {
@@ -265,22 +297,42 @@ const Watch: React.FC = () => {
     return () => window.removeEventListener('message', handleMessage);
   }, [isAnime, season, episode, updateHistory]);
 
-  // Fetch Media Details
+  // Fetch Media Details (prefer backend proxy so mobile networks blocking api.themoviedb.org still work)
   useEffect(() => {
     if (!id) return;
+    let cancelled = false;
+    const backendUrl =
+      import.meta.env.VITE_BACKEND_URL || (import.meta.env.PROD ? '' : 'http://localhost:3001');
+
     async function fetchDetails() {
       setIsLoading(true);
       setContentError(null);
+      setTvDetails(null);
+      setMovieDetails(null);
+      setSeasonDetails(null);
       try {
+        let data: any;
+        try {
+          const proxyRes = await http.get(
+            `${backendUrl}/api/tmdb/${mediaType}/${id}?append_to_response=images,videos,credits`,
+            { timeout: 10000 }
+          );
+          data = proxyRes.data;
+        } catch {
+          const fallbackRes = await axios.get(
+            mediaType === 'tv' ? requests.getTvDetails(id!) : requests.getMovieDetails(id!)
+          );
+          data = fallbackRes.data;
+        }
+        if (cancelled) return;
         if (mediaType === 'tv') {
-          const res = await axios.get(requests.getTvDetails(id!));
-          setTvDetails(res.data);
+          setTvDetails(data);
         } else {
-          const res = await axios.get(requests.getMovieDetails(id!));
-          setMovieDetails(res.data);
+          setMovieDetails(data);
         }
         setIsLoading(false);
       } catch (err: any) {
+        if (cancelled) return;
         logger.error(`Failed to fetch ${mediaType} details:`, err);
         setContentError(
           err.response?.status === 404 
@@ -291,20 +343,40 @@ const Watch: React.FC = () => {
       }
     }
     fetchDetails();
+    return () => {
+      cancelled = true;
+    };
   }, [mediaType, id]);
 
-  // Fetch Season Details
+  // Fetch Season Details (prefer backend proxy, fall back to direct TMDB client)
   useEffect(() => {
     if (mediaType === 'tv' && id) {
+      let cancelled = false;
+      const backendUrl =
+        import.meta.env.VITE_BACKEND_URL || (import.meta.env.PROD ? '' : 'http://localhost:3001');
+
       async function fetchSeason() {
         try {
-          const res = await axios.get(requests.getTvSeasonDetails(id!, season));
-          setSeasonDetails(res.data);
+          let data: Season;
+          try {
+            const proxyRes = await http.get(
+              `${backendUrl}/api/tmdb/tv/${id}/season/${season}`,
+              { timeout: 10000 }
+            );
+            data = proxyRes.data;
+          } catch {
+            const fallbackRes = await axios.get(requests.getTvSeasonDetails(id!, season));
+            data = fallbackRes.data;
+          }
+          if (!cancelled) setSeasonDetails(data);
         } catch (err) {
           logger.error("Failed to fetch season details", err);
         }
       }
       fetchSeason();
+      return () => {
+        cancelled = true;
+      };
     }
   }, [mediaType, id, season]);
 
@@ -332,6 +404,14 @@ const Watch: React.FC = () => {
   }, [id, season, episode, mediaType, historyKey, isAnime, getWatchHistory, preferredPlayer]);
 
   const details = mediaType === 'tv' ? tvDetails : movieDetails;
+  const displayTitle =
+    details?.title ||
+    details?.name ||
+    details?.original_name ||
+    cachedMovie?.title ||
+    cachedMovie?.name ||
+    cachedMovie?.original_name ||
+    '';
   const releaseYear = (details?.release_date || details?.first_air_date)?.split('-')[0];
   const rating = details?.vote_average?.toFixed(1);
   const genres = details?.genres ? details.genres.map(g => g.name) : (details?.genre_ids ? details.genre_ids.map(id => TMDB_GENRES[id]) : []);
@@ -369,40 +449,49 @@ const Watch: React.FC = () => {
       )}
 
       {/* Header */}
-      <div className="p-4 flex items-center justify-between">
-         <button 
+      <div className="px-4 py-3 md:p-4 flex items-center justify-between">
+        <button
           onClick={() => navigate(-1)}
-          className="text-white hover:text-gray-300 transition bg-white/10 backdrop-blur-md rounded-full p-2 hover:bg-white/20"
+          aria-label="Go back"
+          className="text-white hover:text-gray-300 transition bg-white/10 backdrop-blur-md rounded-full p-2 hover:bg-white/20 cursor-pointer"
         >
-          <ArrowLeft className="w-6 h-6" />
+          <ArrowLeft className="w-5 h-5 md:w-6 md:h-6" />
         </button>
-        <div className="w-10"></div> {/* Spacer */}
+        <div className="w-9 md:w-10" />
       </div>
 
       {/* Player Section */}
       <div className="w-full max-w-6xl mx-auto aspect-video bg-black relative shadow-2xl overflow-hidden md:mt-4 md:rounded-2xl">
         <ProtectedIframe
           src={currentSrc}
-          title={mediaType === 'tv' && tvDetails ? `${tvDetails.name} - S${season} E${episode}` : (movieDetails?.title || 'Movie')}
+          title={displayTitle ? (mediaType === 'tv' ? `${displayTitle} - S${season} E${episode}` : displayTitle) : (mediaType === 'tv' ? 'TV Show' : 'Movie')}
           iframeRef={playerFrameRef}
           referrerPolicy="no-referrer"
         />
       </div>
 
       {/* Info Section */}
-      <div className="max-w-8xl mx-auto w-full p-6 md:p-8 space-y-2">
+      <div className="max-w-8xl mx-auto w-full p-4 sm:p-6 md:p-8 pb-24 space-y-2">
         <div className="space-y-4">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-            <h1 className="text-3xl md:text-5xl font-bold">{details?.title || details?.name}</h1>
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3 md:gap-4">
+            {displayTitle ? (
+              <h1 className="text-2xl sm:text-3xl md:text-5xl font-bold leading-tight text-white">
+                {displayTitle}
+              </h1>
+            ) : isLoading ? (
+              <div className="h-8 sm:h-10 md:h-12 w-2/3 max-w-md bg-white/10 rounded-md animate-pulse" />
+            ) : null}
             {!isAnime && (
-              <div className="flex items-center gap-2">
-                <span className="text-xs text-gray-500 font-bold uppercase tracking-widest mr-2">Player:</span>
-                <div className="flex flex-wrap gap-2 p-0.5 bg-[#0a0a0a] rounded-lg border border-[#242424]">
+              <div className="flex flex-col md:flex-row md:items-center gap-1.5 md:gap-2 w-full md:w-auto">
+                <span className="text-[10px] sm:text-xs text-gray-500 font-bold uppercase tracking-widest md:mr-1">
+                  Player
+                </span>
+                <div className="flex items-center gap-1 p-1 bg-[#141414] rounded-xl border border-white/10 overflow-x-auto scrollbar-hide w-full md:w-auto">
                   {PLAYER_CONFIGS.map((player) => (
                     <button
                       key={player.id}
                       onClick={() => setPreferredPlayer(player.id)}
-                      className="relative px-4 py-1.5 rounded-md text-[10px] uppercase font-bold tracking-wider transition-colors duration-300 outline-none"
+                      className="relative flex-1 md:flex-none whitespace-nowrap px-2.5 sm:px-4 py-2 md:py-1.5 rounded-lg text-[10px] sm:text-[11px] uppercase font-bold tracking-wider transition-colors duration-300 outline-none cursor-pointer"
                     >
                       <span className={`relative z-10 transition-colors duration-300 ${
                         preferredPlayer === player.id ? 'text-black' : 'text-gray-400 hover:text-white'
@@ -412,7 +501,7 @@ const Watch: React.FC = () => {
                       {preferredPlayer === player.id && (
                         <motion.div
                           layoutId="activePlayerPill"
-                          className="absolute inset-0 bg-neutral-200 rounded-md shadow-[0_0_15px_rgba(229,229,229,0.15)]"
+                          className="absolute inset-0 bg-neutral-200 rounded-lg shadow-[0_0_15px_rgba(229,229,229,0.15)]"
                           transition={{ type: 'spring', bounce: 0.2, duration: 0.6 }}
                         />
                       )}
@@ -423,7 +512,7 @@ const Watch: React.FC = () => {
             )}
           </div>
           
-          <div className="flex flex-wrap items-center gap-4 text-sm md:text-base text-gray-400">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs sm:text-sm md:text-base text-gray-400">
             {rating && (
               <div className="flex items-center text-green-500 font-semibold">
                 <Star className="w-4 h-4 fill-current mr-1" />
@@ -493,7 +582,7 @@ const Watch: React.FC = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-4">
               {seasonDetails?.episodes?.map((ep) => {
                 const released = isEpisodeReleased(ep.air_date);
                 const active = ep.episode_number === episode;
@@ -509,7 +598,7 @@ const Watch: React.FC = () => {
                       }
                     }}
                     disabled={!released}
-                    className={`text-left p-4 rounded-xl border transition-all duration-300 group relative overflow-hidden ${
+                    className={`text-left p-3 sm:p-4 rounded-xl border transition-all duration-300 group relative overflow-hidden ${
                       active 
                         ? 'border-[#e50914] bg-[#e50914]/10 shadow-[0_0_20px_rgba(229,9,20,0.15)]' 
                         : released 
@@ -522,7 +611,7 @@ const Watch: React.FC = () => {
                         <div className={`text-xs font-bold uppercase tracking-wider ${active ? 'text-[#e50914]' : 'text-gray-500'}`}>
                           Episode {ep.episode_number}
                         </div>
-                        <div className={`font-semibold line-clamp-1 ${active ? 'text-white' : 'text-gray-200'}`}>
+                        <div className={`text-sm sm:text-base font-semibold line-clamp-1 ${active ? 'text-white' : 'text-gray-200'}`}>
                           {ep.name || `Episode ${ep.episode_number}`}
                         </div>
                       </div>

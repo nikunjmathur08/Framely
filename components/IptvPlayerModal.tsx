@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState, useCallback, useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import { motion } from 'framer-motion';
 import {
   AlertCircle,
@@ -702,12 +703,12 @@ const IptvPlayerModal: React.FC<IptvPlayerModalProps> = ({ channel, onClose }) =
     setAutoPlayMuted(false);
   };
 
-  return (
+  const modal = (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      className="fixed inset-0 z-[9999] flex items-center justify-center p-1.5 sm:p-4 md:p-6"
       onClick={onClose}
     >
       <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" />
@@ -718,7 +719,7 @@ const IptvPlayerModal: React.FC<IptvPlayerModalProps> = ({ channel, onClose }) =
         exit={{ opacity: 0, scale: 0.95, y: 10 }}
         transition={{ type: 'spring', bounce: 0.15, duration: 0.35 }}
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-4xl max-h-[92vh] flex flex-col bg-[#111] border border-white/10 rounded-2xl overflow-hidden shadow-2xl"
+        className="relative w-full max-w-6xl xl:max-w-[1360px] max-h-[96vh] flex flex-col bg-[#111] border border-white/10 rounded-xl sm:rounded-2xl overflow-hidden shadow-2xl"
       >
         {/* Header */}
         <div className="flex items-center justify-between gap-4 px-4 py-3 border-b border-white/10">
@@ -762,7 +763,9 @@ const IptvPlayerModal: React.FC<IptvPlayerModalProps> = ({ channel, onClose }) =
             if (!error) void toggleFullscreen();
           }}
           className={`relative bg-black flex items-center justify-center overflow-hidden ${
-            isFullscreen ? 'w-screen h-screen aspect-auto' : 'w-full aspect-video'
+            isFullscreen
+              ? 'w-screen h-screen aspect-auto'
+              : 'w-full min-h-[260px] sm:min-h-0 aspect-video max-h-[78vh]'
           } ${showControls || !isPlaying || error ? 'cursor-default' : 'cursor-none'}`}
         >
           <video
@@ -926,6 +929,8 @@ const IptvPlayerModal: React.FC<IptvPlayerModalProps> = ({ channel, onClose }) =
       </motion.div>
     </motion.div>
   );
+
+  return typeof document !== 'undefined' ? createPortal(modal, document.body) : modal;
 };
 
 export default IptvPlayerModal;

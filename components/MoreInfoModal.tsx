@@ -241,7 +241,7 @@ const MoreInfoModal: React.FC = () => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 z-[9999] flex items-start justify-center overflow-y-auto bg-black/80 backdrop-blur-sm"
+        className="fixed inset-0 z-[9999] flex items-start justify-center overflow-y-auto bg-black/80 backdrop-blur-sm p-2 sm:p-4"
         onClick={closeMoreInfo}
       >
         <motion.div
@@ -249,19 +249,20 @@ const MoreInfoModal: React.FC = () => {
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0.95, opacity: 0 }}
           transition={{ type: 'spring', bounce: 0.12, duration: 0.4 }}
-          className="relative w-full max-w-4xl mt-8 mb-8 bg-[#181818] rounded-lg shadow-2xl overflow-hidden"
+          className="relative w-full max-w-4xl my-2 sm:my-6 bg-[#181818] rounded-2xl sm:rounded-lg shadow-2xl overflow-hidden"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Close Button */}
           <button
             onClick={closeMoreInfo}
-            className="absolute top-4 right-4 z-[100] bg-[#181818] rounded-full p-3.5 lg:p-2 lg:hover:bg-[#282828] transition"
+            aria-label="Close"
+            className="absolute top-3 right-3 sm:top-4 sm:right-4 z-[100] bg-black/60 hover:bg-black/80 backdrop-blur-md rounded-full p-2 transition cursor-pointer"
           >
-            <X className="w-6 h-6 text-white" />
+            <X className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
           </button>
 
           {/* Video Background Section */}
-          <div className="relative w-full aspect-video bg-black overflow-hidden">
+          <div className="relative w-full h-[78vw] min-h-[400px] sm:h-auto sm:aspect-video bg-black overflow-hidden">
             <div className="relative w-full h-full">
               {trailer && isPlaying ? (
                 <div className="w-full h-full relative">
@@ -271,7 +272,7 @@ const MoreInfoModal: React.FC = () => {
                     onReady={onPlayerReady}
                     onEnd={() => setIsPlaying(false)}
                     onError={() => setIsPlaying(false)}
-                    className="w-full h-full scale-[1.4] origin-center"
+                    className="w-full h-full scale-[1.55] sm:scale-[1.4] origin-center"
                     iframeClassName="w-full h-full"
                   />
 
@@ -304,28 +305,28 @@ const MoreInfoModal: React.FC = () => {
             </div>
 
             {/* Gradient Overlay for better readability */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#181818] via-transparent to-transparent pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#181818] via-[#181818]/35 to-transparent pointer-events-none" />
 
             {/* Content Overlay on Video */}
-            <div className="absolute -bottom-16 md:-bottom-4 -left-2 right-0 p-8 pb-16">
+            <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-6 md:p-8">
               {/* Title/Logo */}
               {logoPath ? (
                 <img
                   src={getImageUrl(logoPath, "w500")}
                   alt={displayTitle}
                   decoding="async"
-                  className={`object-contain mb-4 md:mb-6 drop-shadow-2xl transition-all duration-700 ${
+                  className={`object-contain object-left mb-3 sm:mb-4 md:mb-6 drop-shadow-2xl transition-all duration-700 ${
                     isPlaying
-                      ? "max-w-[140px] sm:max-w-[180px] md:max-w-[220px]"
-                      : "w-1/2 sm:w-2/3 md:w-full max-w-[200px] sm:max-w-xs md:max-w-md max-h-24 sm:max-h-28"
+                      ? "max-w-[140px] sm:max-w-[180px] md:max-w-[220px] max-h-14 sm:max-h-20"
+                      : "w-1/2 sm:w-2/3 md:w-full max-w-[180px] sm:max-w-xs md:max-w-md max-h-16 sm:max-h-24 md:max-h-28"
                   }`}
                 />
               ) : (
                 <h1
-                  className={`font-bold text-white mb-6 drop-shadow-2xl transition-all duration-700 ${
+                  className={`font-bold text-white mb-3 sm:mb-5 drop-shadow-2xl transition-all duration-700 ${
                     isPlaying
                       ? "text-xl sm:text-2xl md:text-3xl"
-                      : "text-4xl md:text-5xl"
+                      : "text-2xl sm:text-4xl md:text-5xl"
                   }`}
                 >
                   {displayTitle}
@@ -333,7 +334,7 @@ const MoreInfoModal: React.FC = () => {
               )}
 
               {/* Action Buttons */}
-              <div className="flex items-center justify-between w-full mb-4 pr-8">
+              <div className="flex items-center justify-between w-full">
                 <div className="flex items-center gap-3">
                   <button
                     onClick={handlePlay}
@@ -374,7 +375,7 @@ const MoreInfoModal: React.FC = () => {
           </div>
 
           {/* Details Section */}
-          <div className="p-8 space-y-6">
+          <div className="p-4 sm:p-6 md:p-8 space-y-5 sm:space-y-6">
             {/* Metadata Row */}
             <div className="flex items-center gap-4 text-sm">
               <span className="text-[#46d369] font-semibold">
@@ -516,16 +517,16 @@ const MoreInfoModal: React.FC = () => {
                               closeMoreInfo();
                             }}
                           >
-                            <div className="flex gap-4 p-3">
+                            <div className="flex gap-3 sm:gap-4 p-2.5 sm:p-3">
                               {/* Episode Number */}
-                              <div className="flex-shrink-0 w-8 flex items-center justify-center">
-                                <span className="text-2xl font-bold text-gray-500">
+                              <div className="flex-shrink-0 w-6 sm:w-8 flex items-center justify-center">
+                                <span className="text-lg sm:text-2xl font-bold text-gray-500">
                                   {episode.episode_number}
                                 </span>
                               </div>
 
                               {/* Episode Thumbnail */}
-                              <div className="relative flex-shrink-0 w-36 aspect-video bg-black rounded overflow-hidden">
+                              <div className="relative flex-shrink-0 w-24 sm:w-36 aspect-video bg-black rounded overflow-hidden">
                                 {episode.still_path ? (
                                   <img
                                     src={getImageUrl(
@@ -553,14 +554,14 @@ const MoreInfoModal: React.FC = () => {
                               {/* Episode Info */}
                               <div className="flex-1 min-w-0">
                                 <div className="flex items-start justify-between gap-2 mb-1">
-                                  <h4 className="text-white font-medium line-clamp-1">
+                                  <h4 className="text-white text-sm sm:text-base font-medium line-clamp-1">
                                     {episode.name}
                                   </h4>
-                                  <span className="text-gray-400 text-sm flex-shrink-0">
+                                  <span className="text-gray-400 text-xs sm:text-sm flex-shrink-0">
                                     {episodeRuntime}m
                                   </span>
                                 </div>
-                                <p className="text-gray-400 text-sm line-clamp-2">
+                                <p className="text-gray-400 text-xs sm:text-sm line-clamp-2">
                                   {episode.overview ||
                                     "No description available."}
                                 </p>
@@ -597,7 +598,7 @@ const MoreInfoModal: React.FC = () => {
                       ))}
                     </div>
                   ) : (
-                  <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                  <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
                     {recommendations
                       .slice(0, 6)
                       .map((rec: any) => (
@@ -623,12 +624,12 @@ const MoreInfoModal: React.FC = () => {
                             decoding="async"
                             className="w-full aspect-video object-cover"
                           />
-                          <div className="p-3">
-                            <div className="flex items-center justify-between mb-2">
-                              <p className="text-white text-md font-medium line-clamp-1 mb-1">
+                          <div className="p-2.5 sm:p-3">
+                            <div className="flex items-center justify-between gap-2 mb-1.5">
+                              <p className="text-white text-sm sm:text-base font-medium line-clamp-1">
                                 {rec.title || rec.name}
                               </p>
-                              <span className="text-[#46d369] text-xs font-semibold">
+                              <span className="text-[#46d369] text-xs font-semibold shrink-0">
                                 {(rec.vote_average * 10).toFixed(0)}%
                               </span>
                             </div>

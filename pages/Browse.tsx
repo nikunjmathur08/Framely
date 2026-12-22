@@ -142,10 +142,10 @@ const Browse: React.FC<BrowseProps> = ({ category }) => {
   return (
     <div className="relative min-h-screen bg-[#141414] lg:min-h-[140vh]">
       <Navbar />
-      <main className="relative pt-20 md:pt-24 pb-8 lg:space-y-6">
+      <main className="relative pt-20 md:pt-24 pb-24 lg:space-y-6">
         <Banner movies={bannerMovies} loading={loading} />
         
-        <section className="space-y-0 relative z-20">
+        <section className="relative z-20 space-y-2 pt-6 pb-8" style={{ overflowX: 'clip' }}>
             {category === 'tv' && (
                 <>
                     <Row title="Trending TV Shows" movies={data.trending} loading={loading} />

@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useRef, useCallback, memo } from 'react';
+import { createPortal } from 'react-dom';
 import { useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import Navbar from '../components/Navbar';
@@ -127,12 +128,12 @@ const ChannelPlayerModal: React.FC<ChannelPlayerModalProps> = ({ channel, onClos
     resolveEmbed();
   }, [resolveEmbed]);
 
-  return (
+  const modal = (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      className="fixed inset-0 z-[9999] flex items-center justify-center p-4"
       onClick={onClose}
     >
       <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" />
@@ -187,6 +188,8 @@ const ChannelPlayerModal: React.FC<ChannelPlayerModalProps> = ({ channel, onClos
       </motion.div>
     </motion.div>
   );
+
+  return typeof document !== 'undefined' ? createPortal(modal, document.body) : modal;
 };
 
 const LiveTV: React.FC = () => {

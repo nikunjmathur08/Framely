@@ -305,7 +305,7 @@ const Banner: React.FC<BannerProps> = ({ movies, movie: singleMovie, loading }) 
 
   if (loading || !activeMovie) {
     return (
-      <div className="h-[56vw] min-h-[400px] max-h-[85vh] bg-[#141414] animate-pulse rounded-2xl mx-4 md:mx-14" />
+      <div className="h-[72vw] min-h-[300px] sm:h-[56vw] sm:min-h-[400px] max-h-[85vh] bg-[#141414] animate-pulse rounded-2xl mx-4 md:mx-14" />
     );
   }
 
@@ -326,7 +326,7 @@ const Banner: React.FC<BannerProps> = ({ movies, movie: singleMovie, loading }) 
       onKeyDown={handleBannerKeyDown}
       aria-roledescription={hasMultiple ? "carousel" : undefined}
       aria-label="Featured movies and shows"
-      className="group/banner relative h-[56vw] min-h-[400px] max-h-[85vh] overflow-hidden rounded-2xl mx-4 md:mx-14 bg-[#141414] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30"
+      className="group/banner relative h-[72vw] min-h-[300px] sm:h-[56vw] sm:min-h-[400px] max-h-[85vh] overflow-hidden rounded-2xl mx-4 md:mx-14 bg-[#141414] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30"
     >
       {/* Cross-fading Backdrop Images */}
       <AnimatePresence initial={false}>
@@ -374,7 +374,7 @@ const Banner: React.FC<BannerProps> = ({ movies, movie: singleMovie, loading }) 
             onReady={onPlayerReady}
             onEnd={() => handleTrailerEnd(activeMovie.id)}
             onError={() => handleTrailerError(activeMovie.id)}
-            className="w-full h-full scale-[1.4] origin-center"
+            className="w-full h-full scale-[1.6] sm:scale-[1.4] origin-center"
             iframeClassName="w-full h-full"
           />
         </div>
@@ -389,7 +389,7 @@ const Banner: React.FC<BannerProps> = ({ movies, movie: singleMovie, loading }) 
         <button
           type="button"
           onClick={toggleMute}
-          className="absolute top-4 right-4 md:top-7 md:right-6 z-20 p-2 rounded-full bg-black/25 hover:bg-black/50 backdrop-blur-md transition-all duration-200 cursor-pointer"
+          className="absolute top-3 right-3 md:top-7 md:right-6 z-20 p-2 rounded-full bg-black/25 hover:bg-black/50 backdrop-blur-md transition-all duration-200 cursor-pointer"
           aria-label={isMuted ? "Unmute" : "Mute"}
         >
           {isMuted ? (
@@ -410,7 +410,7 @@ const Banner: React.FC<BannerProps> = ({ movies, movie: singleMovie, loading }) 
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.9 }}
                 transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute left-3 md:left-4 top-1/2 -translate-y-1/2 z-20"
+                className="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 z-20"
               >
                 <button
                   type="button"
@@ -427,7 +427,7 @@ const Banner: React.FC<BannerProps> = ({ movies, movie: singleMovie, loading }) 
             type="button"
             onClick={goNext}
             aria-label="Next featured title"
-            className="absolute right-3 md:right-4 top-1/2 -translate-y-1/2 z-20 w-8 h-8 md:w-10 md:h-10 rounded-full bg-black/35 hover:bg-black/65 border border-white/10 backdrop-blur-md flex items-center justify-center text-white opacity-75 md:opacity-60 md:group-hover/banner:opacity-100 hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer focus:outline-none focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-white/60"
+            className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 z-20 w-8 h-8 md:w-10 md:h-10 rounded-full bg-black/35 hover:bg-black/65 border border-white/10 backdrop-blur-md flex items-center justify-center text-white opacity-75 md:opacity-60 md:group-hover/banner:opacity-100 hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer focus:outline-none focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-white/60"
           >
             <ChevronRight className="w-4 h-4 md:w-5 md:h-5" />
           </button>
@@ -435,7 +435,7 @@ const Banner: React.FC<BannerProps> = ({ movies, movie: singleMovie, loading }) 
       )}
 
       {/* Main Content Area */}
-      <div className="relative flex flex-col justify-end h-full px-6 pb-8 md:pb-12 md:px-16 lg:w-[60%] xl:w-[50%] z-10">
+      <div className="relative flex flex-col justify-end h-full px-4 pb-12 sm:px-6 sm:pb-10 md:pb-12 md:px-16 lg:w-[60%] xl:w-[50%] z-10">
         <AnimatePresence mode="wait" custom={direction} initial={false}>
           <motion.div
             key={`content-${activeMovie.id}`}
@@ -445,7 +445,7 @@ const Banner: React.FC<BannerProps> = ({ movies, movie: singleMovie, loading }) 
             animate="center"
             exit="exit"
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="space-y-3"
+            className="space-y-2 sm:space-y-3"
           >
             {logoPath ? (
               <img
@@ -456,7 +456,7 @@ const Banner: React.FC<BannerProps> = ({ movies, movie: singleMovie, loading }) 
                 className={`w-full object-contain object-left drop-shadow-2xl transition-all duration-700 ${
                   isPlaying
                     ? "max-w-[160px] sm:max-w-[200px] md:max-w-[260px]"
-                    : "max-w-[200px] sm:max-w-[320px] md:max-w-[420px] lg:max-w-[480px]"
+                    : "max-w-[190px] sm:max-w-[320px] md:max-w-[420px] lg:max-w-[480px]"
                 }`}
               />
             ) : (
@@ -464,7 +464,7 @@ const Banner: React.FC<BannerProps> = ({ movies, movie: singleMovie, loading }) 
                 className={`font-bold text-white drop-shadow-lg transition-all duration-700 ${
                   isPlaying
                     ? "text-xl sm:text-2xl md:text-3xl"
-                    : "text-3xl sm:text-4xl md:text-6xl lg:text-7xl"
+                    : "text-2xl sm:text-4xl md:text-6xl lg:text-7xl"
                 }`}
               >
                 {activeMovie.title || activeMovie.name || activeMovie.original_name}
@@ -494,7 +494,7 @@ const Banner: React.FC<BannerProps> = ({ movies, movie: singleMovie, loading }) 
             </div>
 
             {!isPlaying && (
-              <p className="text-[13px] sm:text-sm md:text-base text-white/90 leading-snug drop-shadow-sm max-w-md">
+              <p className="text-[12px] sm:text-sm md:text-base text-white/90 leading-snug drop-shadow-sm max-w-md line-clamp-2 sm:line-clamp-none">
                 {truncate(activeMovie.overview, 160)}
               </p>
             )}
@@ -521,9 +521,9 @@ const Banner: React.FC<BannerProps> = ({ movies, movie: singleMovie, loading }) 
         </AnimatePresence>
       </div>
 
-      {/* Bottom Right: Dynamic Tags + Carousel Indicator */}
+      {/* Bottom Right (Desktop) / Bottom Center (Mobile): Dynamic Tags + Carousel Indicator */}
       {(bannerTags.length > 0 || hasMultiple) && (
-        <div className="absolute bottom-5 right-5 md:bottom-8 md:right-8 z-20 flex flex-col items-end gap-3">
+        <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 md:left-auto md:translate-x-0 md:bottom-8 md:right-8 z-20 flex flex-col items-center md:items-end gap-3">
           {bannerTags.length > 0 && (
             <div className="hidden md:flex items-center gap-3">
               {bannerTags.map((tag) => (
@@ -540,7 +540,7 @@ const Banner: React.FC<BannerProps> = ({ movies, movie: singleMovie, loading }) 
 
           {hasMultiple && (
             <div
-              className="flex items-center gap-2.5 bg-black/35 backdrop-blur-md border border-white/10 rounded-full px-3 py-1.5 shadow-lg"
+              className="flex items-center gap-2 md:gap-2.5 bg-black/35 backdrop-blur-md border border-white/10 rounded-full px-2.5 py-1 md:px-3 md:py-1.5 shadow-lg"
               aria-label={`Featured item ${safeIndex + 1} of ${items.length}`}
             >
               <div className="flex items-center gap-1.5" role="tablist" aria-label="Featured slides">

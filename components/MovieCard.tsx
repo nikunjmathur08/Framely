@@ -163,7 +163,7 @@ const MovieCard: React.FC<Props> = memo(({
   );
   const imageSizes =
     isBackdrop && !isGrid
-      ? "(max-width: 639px) 140px, (max-width: 767px) 180px, 364px"
+      ? "(max-width: 639px) 200px, (max-width: 767px) 220px, 364px"
       : undefined;
 
   const logoPath = useTitleLogo(movie, !hideTitle);
@@ -242,8 +242,8 @@ const MovieCard: React.FC<Props> = memo(({
       aria-label={`View details for ${displayTitle}`}
       className={`relative cursor-pointer pointer-events-auto active:scale-[0.97] transition-transform duration-100 ${
         isGrid ? "w-full h-full aspect-video" : `flex-none px-0.5 ${
-          isLargeRow ? "w-[140px] sm:w-[180px] h-[210px] sm:h-[270px]"
-                     : "w-[140px] sm:w-[180px] md:w-[260px] h-[90px] sm:h-[115px] md:h-[160px]"
+          isLargeRow ? "w-[155px] sm:w-[180px] h-[232px] sm:h-[270px]"
+                     : "w-[200px] sm:w-[220px] md:w-[260px] h-[120px] sm:h-[132px] md:h-[160px]"
         }`
       }`}
       style={{ zIndex: isHovered ? 999 : 10 }}

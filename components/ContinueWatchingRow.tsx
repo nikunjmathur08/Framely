@@ -66,17 +66,13 @@ const ContinueWatchingRow: React.FC<ContinueWatchingRowProps> = ({ items, onRemo
   if (items.length === 0) return null;
 
   return (
-    <motion.section
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-100px" }}
-      transition={{ type: 'spring', bounce: 0, duration: 0.5 }}
-      className="h-fit px-4 md:px-14 mb-4 sm:mb-6 group/row relative pointer-events-none"
+    <section
+      className="h-fit px-4 md:px-14 mb-4 sm:mb-6 group/row relative"
       aria-labelledby="continue-watching-heading"
     >
       <h2
         id="continue-watching-heading"
-        className="w-auto cursor-pointer text-[13px] sm:text-sm md:text-[25px] font-semibold text-[#e5e5e5] hover:text-white transition duration-200 mb-2 sm:mb-3 pointer-events-auto inline-flex items-center gap-1 group/title"
+        className="w-auto cursor-pointer text-base sm:text-lg md:text-[25px] font-semibold text-[#e5e5e5] hover:text-white transition duration-200 mb-2 sm:mb-3 pointer-events-auto inline-flex items-center gap-1 group/title"
       >
         Continue Watching
       </h2>
@@ -118,7 +114,7 @@ const ContinueWatchingRow: React.FC<ContinueWatchingRowProps> = ({ items, onRemo
           </button>
         )}
       </div>
-    </motion.section>
+    </section>
   );
 };
 

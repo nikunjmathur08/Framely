@@ -94,3 +94,21 @@ body {
   will-change: transform, opacity;
 }
 
+/* On desktop hover-capable devices, rows expand vertically for card zoom/info panels
+   without clipping, while ignoring pointer events in the transparent padding area.
+   On touch/mobile devices, keep normal pointer-events so horizontal swipe works. */
+@media (hover: hover) and (pointer: fine) {
+  .row-section {
+    pointer-events: none;
+  }
+
+  .row-scroll-container {
+    pointer-events: none;
+    overflow-y: visible;
+    padding-top: 100px;
+    padding-bottom: 160px;
+    margin-top: -100px;
+    margin-bottom: -160px;
+  }
+}
+
