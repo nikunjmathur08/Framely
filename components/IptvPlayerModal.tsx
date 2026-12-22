@@ -7,7 +7,6 @@ import {
   Globe,
   Loader2,
   RefreshCw,
-  ShieldCheck,
   Volume2,
   X,
 } from 'lucide-react';
@@ -719,7 +718,7 @@ const IptvPlayerModal: React.FC<IptvPlayerModalProps> = ({ channel, onClose }) =
         exit={{ opacity: 0, scale: 0.95, y: 10 }}
         transition={{ type: 'spring', bounce: 0.15, duration: 0.35 }}
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-6xl xl:max-w-[1360px] max-h-[96vh] flex flex-col bg-[#111] border border-white/10 rounded-xl sm:rounded-2xl overflow-hidden shadow-2xl"
+        className="relative w-full max-w-6xl xl:max-w-[1360px] max-h-[96vh] flex flex-col bg-[#141414] border border-white/10 rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl"
       >
         {/* Header */}
         <div className="flex items-center justify-between gap-4 px-4 py-3 border-b border-white/10">
@@ -736,7 +735,7 @@ const IptvPlayerModal: React.FC<IptvPlayerModalProps> = ({ channel, onClose }) =
               </span>
             )}
             {activeStream?.quality && (
-              <span className="hidden sm:inline-block text-[10px] font-semibold text-white/90 bg-white/10 px-1.5 py-0.5 rounded flex-shrink-0">
+              <span className="hidden sm:inline-block text-[10px] font-semibold text-white/90 bg-white/10 px-2 py-0.5 rounded-full flex-shrink-0">
                 {activeStream.quality}
               </span>
             )}
@@ -744,7 +743,7 @@ const IptvPlayerModal: React.FC<IptvPlayerModalProps> = ({ channel, onClose }) =
           <button
             onClick={onClose}
             aria-label="Close player"
-            className="text-gray-500 hover:text-white transition p-1 flex-shrink-0 cursor-pointer"
+            className="bg-white/10 hover:bg-white/20 text-white rounded-full p-1.5 transition flex-shrink-0 cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -848,7 +847,7 @@ const IptvPlayerModal: React.FC<IptvPlayerModalProps> = ({ channel, onClose }) =
               <div className="flex flex-wrap items-center justify-center gap-2">
                 <button
                   onClick={handleRetry}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-white/10 hover:bg-white/20 text-white text-xs font-medium rounded-lg transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-white/10 hover:bg-white/20 text-white text-xs font-medium rounded-full transition cursor-pointer"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
                   Retry
@@ -856,7 +855,7 @@ const IptvPlayerModal: React.FC<IptvPlayerModalProps> = ({ channel, onClose }) =
                 {hasNextStream && (
                   <button
                     onClick={handleNextStream}
-                    className="px-4 py-2 bg-red-600/80 hover:bg-red-600 text-white text-xs font-medium rounded-lg transition cursor-pointer"
+                    className="px-4 py-2 bg-red-600/80 hover:bg-red-600 text-white text-xs font-medium rounded-full transition cursor-pointer"
                   >
                     Try next stream ({streamIndex + 2}/{channel.streams.length})
                   </button>
@@ -866,7 +865,7 @@ const IptvPlayerModal: React.FC<IptvPlayerModalProps> = ({ channel, onClose }) =
                     href={activeStream.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 bg-white/5 hover:bg-white/15 border border-white/10 text-gray-200 text-xs font-medium rounded-lg transition"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 bg-white/5 hover:bg-white/15 border border-white/10 text-gray-200 text-xs font-medium rounded-full transition"
                   >
                     Open stream URL
                     <ExternalLink className="w-3 h-3" />
@@ -909,12 +908,12 @@ const IptvPlayerModal: React.FC<IptvPlayerModalProps> = ({ channel, onClose }) =
           <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-gray-400">
             <div className="flex flex-wrap items-center gap-2">
               {channel.categories.slice(0, 3).map((cat) => (
-                <span key={cat} className="px-2 py-0.5 rounded bg-white/5 text-gray-300">
+                <span key={cat} className="px-2.5 py-0.5 rounded-full bg-white/5 text-gray-300">
                   {formatCategoryLabel(cat)}
                 </span>
               ))}
               {activeStream?.isGeoBlocked && (
-                <span className="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/20">
+                <span className="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/20">
                   Geo-blocked
                 </span>
               )}

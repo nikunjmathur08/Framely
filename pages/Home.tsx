@@ -78,9 +78,9 @@ const Home: React.FC = () => {
 
   return (
     <div 
-      className="relative min-h-screen bg-[#141414]"
+      className="relative min-h-screen bg-[#0a0a0a]"
       style={{
-        backgroundImage: 'linear-gradient(to bottom, rgba(120, 15, 15, 0.4) 0px, rgba(60, 10, 10, 0.3) 150px, rgba(20, 20, 20, 1) 500px)',
+        backgroundImage: 'linear-gradient(to bottom, rgba(120, 15, 15, 0.35) 0px, rgba(60, 10, 10, 0.22) 150px, rgba(10, 10, 10, 1) 500px)',
         backgroundRepeat: 'no-repeat'
       }}
     >

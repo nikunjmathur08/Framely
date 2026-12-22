@@ -42,14 +42,14 @@ const Row: React.FC<RowProps> = ({
     >
       <h2 
         id={sectionId}
-        className="w-auto cursor-pointer text-base sm:text-lg md:text-[25px] font-semibold text-[#e5e5e5] hover:text-white transition duration-200 mb-2 sm:mb-3 pointer-events-auto inline-flex items-center gap-1 group/title"
+        className="w-auto cursor-pointer text-base sm:text-lg md:text-[25px] font-bold text-white hover:text-neutral-200 transition duration-200 mb-2 sm:mb-3 pointer-events-auto inline-flex items-center gap-1 group/title"
       >
         {title}
       </h2>
 
       <div className="relative -ml-1 md:-ml-2">
         <ChevronLeft
-          className={`absolute top-0 bottom-0 left-0 z-40 m-auto h-8 w-8 md:h-10 md:w-10 cursor-pointer opacity-0 group-hover:opacity-100 transition-opacity pointer-events-auto bg-black/50 hover:bg-black/80 rounded-full p-1.5 ${
+          className={`absolute top-0 bottom-0 left-0 z-40 m-auto h-8 w-8 md:h-10 md:w-10 cursor-pointer opacity-0 group-hover:opacity-100 transition-opacity pointer-events-auto bg-black/60 hover:bg-white/20 border border-white/10 backdrop-blur-md text-white rounded-full p-1.5 ${
             !isMoved && "hidden"
           }`}
           onClick={() => handleClick("left")}
@@ -86,7 +86,7 @@ const Row: React.FC<RowProps> = ({
         </div>
 
         <ChevronRight
-          className="absolute top-0 bottom-0 right-0 z-40 m-auto h-8 w-8 md:h-10 md:w-10 cursor-pointer opacity-0 group-hover:opacity-100 transition-opacity pointer-events-auto bg-black/50 hover:bg-black/80 rounded-full p-1.5"
+          className="absolute top-0 bottom-0 right-0 z-40 m-auto h-8 w-8 md:h-10 md:w-10 cursor-pointer opacity-0 group-hover:opacity-100 transition-opacity pointer-events-auto bg-black/60 hover:bg-white/20 border border-white/10 backdrop-blur-md text-white rounded-full p-1.5"
           onClick={() => handleClick("right")}
         />
       </div>

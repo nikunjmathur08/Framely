@@ -10,7 +10,6 @@ import {
   VolumeX,
   ChevronDown,
 } from "lucide-react";
-import { Movie } from "../types";
 import { useAppStore } from "../store/useAppStore";
 import { getImageSrcSet, getImageUrl, TMDB_GENRES } from "../services/tmdb";
 import { useNavigate } from "react-router-dom";
@@ -249,7 +248,7 @@ const MoreInfoModal: React.FC = () => {
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0.95, opacity: 0 }}
           transition={{ type: 'spring', bounce: 0.12, duration: 0.4 }}
-          className="relative w-full max-w-4xl my-2 sm:my-6 bg-[#181818] rounded-2xl sm:rounded-lg shadow-2xl overflow-hidden"
+          className="relative w-full max-w-4xl my-2 sm:my-6 bg-[#141414] border border-white/10 rounded-3xl shadow-2xl overflow-hidden"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Close Button */}
@@ -305,7 +304,7 @@ const MoreInfoModal: React.FC = () => {
             </div>
 
             {/* Gradient Overlay for better readability */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#181818] via-[#181818]/35 to-transparent pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#141414] via-[#141414]/35 to-transparent pointer-events-none" />
 
             {/* Content Overlay on Video */}
             <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-6 md:p-8">
@@ -338,7 +337,7 @@ const MoreInfoModal: React.FC = () => {
                 <div className="flex items-center gap-3">
                   <button
                     onClick={handlePlay}
-                    className="bg-white hover:bg-white/90 active:scale-[0.97] text-black font-bold px-4 py-1.5 sm:px-6 sm:py-2 md:px-8 md:py-3 rounded flex items-center gap-2 transition-[transform,background-color] text-xs sm:text-sm md:text-base"
+                    className="bg-neutral-200 hover:bg-white active:scale-[0.97] text-black font-bold px-5 py-1.5 sm:px-6 sm:py-2 md:px-7 md:py-2.5 rounded-full shadow-[0_0_15px_rgba(229,229,229,0.15)] flex items-center gap-2 transition-[transform,background-color] text-xs sm:text-sm md:text-base cursor-pointer"
                   >
                     <Play className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 fill-black" />
                     <span>Play</span>
@@ -346,7 +345,7 @@ const MoreInfoModal: React.FC = () => {
 
                   <button
                     onClick={handleListToggle}
-                    className="border-2 border-gray-400 text-white hover:border-white active:scale-90 transition-[transform,border-color] rounded-full w-8 h-8 sm:w-9 sm:h-9 md:w-11 md:h-11 flex items-center justify-center bg-[#2a2a2a]/60"
+                    className="border border-white/15 text-white hover:border-white/30 hover:bg-white/20 active:scale-90 transition-[transform,border-color,background-color] rounded-full w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 flex items-center justify-center bg-white/10 backdrop-blur-md cursor-pointer"
                     title={added ? "Remove from My List" : "Add to My List"}
                   >
                     {added ? (
@@ -360,7 +359,7 @@ const MoreInfoModal: React.FC = () => {
                 {isPlaying && trailer && (
                   <button
                     onClick={toggleMute}
-                    className="border-2 border-gray-400 text-white hover:border-white active:scale-90 transition-all rounded-full p-2 sm:p-2.5 bg-[#2a2a2a]/60 flex items-center justify-center"
+                    className="border border-white/15 text-white hover:border-white/30 hover:bg-white/20 active:scale-90 transition-all rounded-full p-2 sm:p-2.5 bg-white/10 backdrop-blur-md flex items-center justify-center cursor-pointer"
                     title={isMuted ? "Unmute" : "Mute"}
                   >
                     {isMuted ? (
@@ -378,7 +377,7 @@ const MoreInfoModal: React.FC = () => {
           <div className="p-4 sm:p-6 md:p-8 space-y-5 sm:space-y-6">
             {/* Metadata Row */}
             <div className="flex items-center gap-4 text-sm">
-              <span className="text-[#46d369] font-semibold">
+              <span className="text-green-500 font-semibold">
                 {(selectedMovie.vote_average * 10).toFixed(0)}% Match
               </span>
               {getReleaseYear() && (
@@ -457,7 +456,7 @@ const MoreInfoModal: React.FC = () => {
                         onChange={(e) =>
                           setSelectedSeason(Number(e.target.value))
                         }
-                        className="appearance-none bg-[#2f2f2f] text-white px-4 py-2 pr-10 rounded border border-gray-600 hover:border-gray-400 focus:border-white focus:outline-none cursor-pointer transition"
+                        className="appearance-none bg-[#1a1a1a] text-white px-4 py-2 pr-10 rounded-full text-sm border border-white/10 hover:bg-[#252525] focus:ring-2 focus:ring-[#e50914] focus:outline-none cursor-pointer transition"
                       >
                         {selectedMovie.seasons
                           .filter((season) => season.season_number > 0)
@@ -509,7 +508,7 @@ const MoreInfoModal: React.FC = () => {
                         return (
                           <div
                             key={episode.id}
-                            className="group border-b border-gray-600 rounded-md overflow-hidden cursor-pointer hover:bg-white/5 transition-colors"
+                            className="group border border-white/10 bg-white/5 hover:border-white/30 hover:bg-white/10 rounded-2xl overflow-hidden cursor-pointer transition-colors"
                             onClick={() => {
                               navigate(
                                 `/watch/tv/${selectedMovie.id}?season=${selectedSeason}&episode=${episode.episode_number}`
@@ -526,7 +525,7 @@ const MoreInfoModal: React.FC = () => {
                               </div>
 
                               {/* Episode Thumbnail */}
-                              <div className="relative flex-shrink-0 w-24 sm:w-36 aspect-video bg-black rounded overflow-hidden">
+                              <div className="relative flex-shrink-0 w-24 sm:w-36 aspect-video bg-black rounded-xl overflow-hidden">
                                 {episode.still_path ? (
                                   <img
                                     src={getImageUrl(
@@ -587,12 +586,12 @@ const MoreInfoModal: React.FC = () => {
                   {recommendationsLoading ? (
                     <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                       {[...Array(6)].map((_, i) => (
-                        <div key={i} className="bg-[#2f2f2f] rounded-lg overflow-hidden animate-pulse">
-                          <div className="w-full aspect-video bg-gray-700" />
+                        <div key={i} className="bg-white/5 border border-white/10 rounded-2xl overflow-hidden animate-pulse">
+                          <div className="w-full aspect-video bg-white/10" />
                           <div className="p-3 space-y-2">
-                            <div className="h-3 bg-gray-700 rounded w-1/3" />
-                            <div className="h-4 bg-gray-700 rounded w-2/3" />
-                            <div className="h-3 bg-gray-700 rounded w-full" />
+                            <div className="h-3 bg-white/10 rounded-full w-1/3" />
+                            <div className="h-4 bg-white/10 rounded-full w-2/3" />
+                            <div className="h-3 bg-white/10 rounded-full w-full" />
                           </div>
                         </div>
                       ))}
@@ -604,7 +603,7 @@ const MoreInfoModal: React.FC = () => {
                       .map((rec: any) => (
                         <div
                           key={rec.id}
-                          className="bg-[#2f2f2f] rounded-lg overflow-hidden cursor-pointer hover:bg-[#3f3f3f] transition group"
+                          className="bg-white/5 border border-white/10 rounded-2xl overflow-hidden cursor-pointer hover:bg-white/10 hover:border-white/30 transition group"
                           onClick={() => {
                             closeMoreInfo();
                             setTimeout(() => {
@@ -629,7 +628,7 @@ const MoreInfoModal: React.FC = () => {
                               <p className="text-white text-sm sm:text-base font-medium line-clamp-1">
                                 {rec.title || rec.name}
                               </p>
-                              <span className="text-[#46d369] text-xs font-semibold shrink-0">
+                              <span className="text-green-500 text-xs font-semibold shrink-0">
                                 {(rec.vote_average * 10).toFixed(0)}%
                               </span>
                             </div>
@@ -651,7 +650,7 @@ const MoreInfoModal: React.FC = () => {
                   About {displayTitle}
                 </h3>
                 {castLoading ? (
-                  <div className="h-4 bg-gray-700/50 rounded w-full animate-pulse" />
+                  <div className="h-4 bg-white/10 rounded-full w-full animate-pulse" />
                 ) : (
                   <div className="text-sm leading-relaxed">
                     <span className="text-gray-500">Cast: </span>

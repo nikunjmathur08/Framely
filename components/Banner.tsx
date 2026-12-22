@@ -305,7 +305,7 @@ const Banner: React.FC<BannerProps> = ({ movies, movie: singleMovie, loading }) 
 
   if (loading || !activeMovie) {
     return (
-      <div className="h-[72vw] min-h-[300px] sm:h-[56vw] sm:min-h-[400px] max-h-[85vh] bg-[#141414] animate-pulse rounded-2xl mx-4 md:mx-14" />
+      <div className="h-[72vw] min-h-[300px] sm:h-[56vw] sm:min-h-[400px] max-h-[85vh] bg-[#0a0a0a] animate-pulse rounded-2xl sm:rounded-3xl mx-4 md:mx-14" />
     );
   }
 
@@ -326,7 +326,7 @@ const Banner: React.FC<BannerProps> = ({ movies, movie: singleMovie, loading }) 
       onKeyDown={handleBannerKeyDown}
       aria-roledescription={hasMultiple ? "carousel" : undefined}
       aria-label="Featured movies and shows"
-      className="group/banner relative h-[72vw] min-h-[300px] sm:h-[56vw] sm:min-h-[400px] max-h-[85vh] overflow-hidden rounded-2xl mx-4 md:mx-14 bg-[#141414] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30"
+      className="group/banner relative h-[72vw] min-h-[300px] sm:h-[56vw] sm:min-h-[400px] max-h-[85vh] overflow-hidden rounded-2xl sm:rounded-3xl mx-4 md:mx-14 bg-[#0a0a0a] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30"
     >
       {/* Cross-fading Backdrop Images */}
       <AnimatePresence initial={false}>
@@ -471,7 +471,7 @@ const Banner: React.FC<BannerProps> = ({ movies, movie: singleMovie, loading }) 
               </h1>
             )}
 
-            <div className="flex items-center gap-1.5 text-[11px] sm:text-xs text-[#bcbcbc] font-medium flex-wrap">
+            <div className="flex items-center gap-1.5 text-[11px] sm:text-xs text-gray-400 font-medium flex-wrap">
               <span>{mediaLabel}</span>
               {activeMovie.genres && activeMovie.genres.length > 0 && (
                 <>
@@ -503,7 +503,7 @@ const Banner: React.FC<BannerProps> = ({ movies, movie: singleMovie, loading }) 
               <button
                 type="button"
                 onClick={handlePlay}
-                className="flex items-center gap-1.5 bg-white text-black font-semibold text-sm sm:text-[15px] px-4 sm:px-6 py-1.5 sm:py-2 rounded-full transition-opacity hover:opacity-75 active:scale-[0.97] cursor-pointer"
+                className="flex items-center gap-1.5 bg-neutral-200 hover:bg-white text-black font-bold text-sm sm:text-[15px] px-4 sm:px-6 py-1.5 sm:py-2 rounded-full shadow-[0_0_15px_rgba(229,229,229,0.15)] transition-all active:scale-[0.97] cursor-pointer"
               >
                 <Play className="h-4 w-4 sm:h-5 sm:w-5 fill-black" />
                 Play
@@ -511,7 +511,7 @@ const Banner: React.FC<BannerProps> = ({ movies, movie: singleMovie, loading }) 
               <button
                 type="button"
                 onClick={handleMoreInfo}
-                className="flex items-center gap-1.5 bg-[#6d6d6e]/70 text-white font-semibold text-sm sm:text-[15px] px-4 sm:px-6 py-1.5 sm:py-2 rounded-full transition-opacity hover:bg-[#6d6d6e]/90 active:scale-[0.97] cursor-pointer"
+                className="flex items-center gap-1.5 bg-white/10 border border-white/10 hover:bg-white/20 backdrop-blur-md text-white font-semibold text-sm sm:text-[15px] px-4 sm:px-6 py-1.5 sm:py-2 rounded-full transition-all active:scale-[0.97] cursor-pointer"
               >
                 <Info className="h-4 w-4 sm:h-5 sm:w-5" />
                 More Info
@@ -529,7 +529,7 @@ const Banner: React.FC<BannerProps> = ({ movies, movie: singleMovie, loading }) 
               {bannerTags.map((tag) => (
                 <div
                   key={tag.label}
-                  className="flex items-center gap-1.5 bg-black/25 backdrop-blur-sm px-3 py-1.5 rounded-md text-white text-[13px] font-medium shadow-xl"
+                  className="flex items-center gap-1.5 bg-[#141414]/70 border border-white/10 backdrop-blur-md px-3 py-1 rounded-full text-gray-200 text-xs font-medium shadow-xl"
                 >
                   <span role="img" aria-hidden="true">{tag.icon}</span>
                   {tag.label}
@@ -540,7 +540,7 @@ const Banner: React.FC<BannerProps> = ({ movies, movie: singleMovie, loading }) 
 
           {hasMultiple && (
             <div
-              className="flex items-center gap-2 md:gap-2.5 bg-black/35 backdrop-blur-md border border-white/10 rounded-full px-2.5 py-1 md:px-3 md:py-1.5 shadow-lg"
+              className="flex items-center gap-2 md:gap-2.5 bg-[#141414]/75 backdrop-blur-md border border-white/10 rounded-full px-2.5 py-1 md:px-3 md:py-1.5 shadow-lg"
               aria-label={`Featured item ${safeIndex + 1} of ${items.length}`}
             >
               <div className="flex items-center gap-1.5" role="tablist" aria-label="Featured slides">

@@ -1,12 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  X,
-  Users,
-  LayoutPanelTop,
-  Sparkles,
-  ChevronRight,
-} from "lucide-react";
+import { X } from "lucide-react";
 
 // Bump this string whenever you ship new features — the modal will re-show for every user.
 const WHATS_NEW_VERSION = "v1.3.0";
@@ -84,7 +78,7 @@ const WhatsNewModal: React.FC = () => {
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.95, opacity: 0, y: 10 }}
             transition={{ type: "spring", stiffness: 320, damping: 28 }}
-            className="relative w-full max-w-lg bg-[#1a1a1a] border border-white/10 rounded-2xl shadow-2xl overflow-hidden"
+            className="relative w-full max-w-lg bg-[#141414] border border-white/10 rounded-3xl shadow-2xl overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Red accent stripe at top */}
@@ -109,10 +103,10 @@ const WhatsNewModal: React.FC = () => {
               </div>
               <button
                 onClick={handleDismiss}
-                className="flex-shrink-0 mt-0.5 w-7 h-7 rounded-full bg-white/5 hover:bg-white/10 hover:cursor-pointer flex items-center justify-center transition-colors"
+                className="flex-shrink-0 mt-0.5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 hover:cursor-pointer flex items-center justify-center transition-colors"
                 aria-label="Dismiss"
               >
-                <X className="w-3.5 h-3.5 text-gray-400" />
+                <X className="w-4 h-4 text-white" />
               </button>
             </div>
 
@@ -146,10 +140,9 @@ const WhatsNewModal: React.FC = () => {
             <div className="px-6 pb-5 pt-3">
               <button
                 onClick={handleDismiss}
-                className="w-full flex items-center justify-center gap-2 bg-white hover:bg-gray-100 hover:cursor-pointer active:bg-gray-200 text-black font-semibold text-sm py-2.5 rounded-xl transition-colors"
+                className="w-full flex items-center justify-center bg-neutral-200 hover:bg-white hover:cursor-pointer active:scale-[0.98] text-black font-bold text-sm py-2.5 rounded-full shadow-[0_0_15px_rgba(229,229,229,0.15)] transition-all"
               >
                 Let's Go
-                <ChevronRight className="w-4 h-4" />
               </button>
             </div>
           </motion.div>

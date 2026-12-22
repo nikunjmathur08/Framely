@@ -5,7 +5,6 @@ import { motion } from 'framer-motion';
 import { Movie } from '../types';
 import { getImageUrl } from '../services/tmdb';
 import { useTitleLogo } from '../services/logoCache';
-import { useAppStore } from '../store/useAppStore';
 
 interface ContinueWatchingItem {
   id: string;
@@ -72,7 +71,7 @@ const ContinueWatchingRow: React.FC<ContinueWatchingRowProps> = ({ items, onRemo
     >
       <h2
         id="continue-watching-heading"
-        className="w-auto cursor-pointer text-base sm:text-lg md:text-[25px] font-semibold text-[#e5e5e5] hover:text-white transition duration-200 mb-2 sm:mb-3 pointer-events-auto inline-flex items-center gap-1 group/title"
+        className="w-auto cursor-pointer text-base sm:text-lg md:text-[25px] font-bold text-white hover:text-neutral-200 transition duration-200 mb-2 sm:mb-3 pointer-events-auto inline-flex items-center gap-1 group/title"
       >
         Continue Watching
       </h2>
@@ -83,7 +82,7 @@ const ContinueWatchingRow: React.FC<ContinueWatchingRowProps> = ({ items, onRemo
             type="button"
             aria-label="Scroll Continue Watching left"
             onClick={() => handleScroll('left')}
-            className="absolute top-0 bottom-0 left-0 z-40 m-auto h-8 w-8 md:h-10 md:w-10 cursor-pointer opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100 transition-opacity pointer-events-auto bg-black/50 hover:bg-black/80 text-white rounded-full p-1.5 flex items-center justify-center"
+            className="absolute top-0 bottom-0 left-0 z-40 m-auto h-8 w-8 md:h-10 md:w-10 cursor-pointer opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100 transition-opacity pointer-events-auto bg-black/60 hover:bg-white/20 border border-white/10 backdrop-blur-md text-white rounded-full p-1.5 flex items-center justify-center"
           >
             <ChevronLeft className="h-full w-full" />
           </button>
@@ -108,7 +107,7 @@ const ContinueWatchingRow: React.FC<ContinueWatchingRowProps> = ({ items, onRemo
             type="button"
             aria-label="Scroll Continue Watching right"
             onClick={() => handleScroll('right')}
-            className="absolute top-0 bottom-0 right-0 z-40 m-auto h-8 w-8 md:h-10 md:w-10 cursor-pointer opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100 transition-opacity pointer-events-auto bg-black/50 hover:bg-black/80 text-white rounded-full p-1.5 flex items-center justify-center"
+            className="absolute top-0 bottom-0 right-0 z-40 m-auto h-8 w-8 md:h-10 md:w-10 cursor-pointer opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100 transition-opacity pointer-events-auto bg-black/60 hover:bg-white/20 border border-white/10 backdrop-blur-md text-white rounded-full p-1.5 flex items-center justify-center"
           >
             <ChevronRight className="h-full w-full" />
           </button>
@@ -161,7 +160,7 @@ const ContinueWatchingCard: React.FC<ContinueWatchingCardProps> = ({ item, onRem
     >
       {/* Card */}
       <Link to={watchUrl} aria-label={title} className="block">
-        <div className="relative aspect-video rounded-md overflow-hidden bg-gray-800">
+        <div className="relative aspect-video rounded-2xl overflow-hidden bg-[#141414] border border-white/10">
           {/* Backdrop Image — spring hover per Apple §4 */}
           <motion.img
             src={getImageUrl(movie.backdrop_path || movie.poster_path, 'w500')}
@@ -178,7 +177,7 @@ const ContinueWatchingCard: React.FC<ContinueWatchingCardProps> = ({ item, onRem
 
           {/* Progress pill (top-left, opposite the remove button) */}
           {progressLabel && (
-            <div className="absolute top-2 left-2 z-10 pointer-events-none bg-black/65 backdrop-blur-sm text-white/90 text-[11px] font-medium px-2 py-0.5 rounded-md ring-1 ring-white/10">
+            <div className="absolute top-2 left-2 z-10 pointer-events-none bg-black/70 backdrop-blur-md text-white/90 text-[11px] font-medium px-2.5 py-0.5 rounded-full border border-white/10">
               {progressLabel}
             </div>
           )}
@@ -196,7 +195,7 @@ const ContinueWatchingCard: React.FC<ContinueWatchingCardProps> = ({ item, onRem
                 className="w-3/4 max-h-14 object-contain drop-shadow-lg"
               />
             ) : (
-              <span className="text-white font-extrabold text-sm md:text-base text-center drop-shadow-lg leading-tight px-2 line-clamp-2">
+              <span className="text-white font-bold text-sm md:text-base text-center drop-shadow-lg leading-tight px-2 line-clamp-2">
                 {title}
               </span>
             )}

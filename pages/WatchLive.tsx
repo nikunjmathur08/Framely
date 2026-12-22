@@ -80,7 +80,7 @@ const WatchLive: React.FC = () => {
       </div>
 
       {/* Player */}
-      <div className="w-full max-w-6xl mx-auto aspect-video bg-black relative shadow-2xl overflow-hidden md:mt-4 md:rounded-2xl flex items-center justify-center">
+      <div className="w-full max-w-6xl mx-auto aspect-video bg-black relative shadow-2xl overflow-hidden md:mt-4 md:rounded-3xl flex items-center justify-center">
         {loading ? (
           <Loader2 className="w-8 h-8 text-red-500 animate-spin" />
         ) : error ? (
@@ -88,7 +88,7 @@ const WatchLive: React.FC = () => {
             <p className="text-red-400 text-sm">{error}</p>
             <button
               onClick={resolveEmbed}
-              className="px-4 py-2 bg-white/10 hover:bg-white/20 text-white text-xs font-medium rounded-lg transition cursor-pointer"
+              className="px-4 py-2 bg-white/10 hover:bg-white/20 text-white text-xs font-medium rounded-full transition cursor-pointer"
             >
               Retry
             </button>
@@ -111,7 +111,7 @@ const WatchLive: React.FC = () => {
       <div className="max-w-8xl mx-auto w-full p-6 md:p-8 space-y-4">
         <div className="flex flex-col md:flex-row md:items-center gap-4">
           {channelInfo?.logoUrl && !imgError && (
-            <div className="flex-shrink-0 w-16 h-16 bg-white/5 rounded-lg flex items-center justify-center p-2 border border-white/10">
+            <div className="flex-shrink-0 w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center p-2 border border-white/10">
               <img
                 src={channelInfo.logoUrl}
                 alt={displayName}

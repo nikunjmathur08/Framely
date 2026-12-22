@@ -43,10 +43,10 @@ const Search: React.FC = () => {
   }, [query]);
 
   return (
-    <div className="relative min-h-screen w-full bg-[#141414] pt-24">
+    <div className="relative min-h-screen w-full bg-[#0a0a0a] pt-24">
       <Navbar />
       <div className="px-4 md:px-10">
-        <h2 className="text-white text-2xl font-semibold mb-6">
+        <h2 className="text-white text-2xl md:text-3xl font-bold mb-6">
           Search Results for: <span className="text-gray-400">{query}</span>
         </h2>
 

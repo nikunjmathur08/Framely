@@ -1,6 +1,4 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { useAppStore } from '../store/useAppStore';
-import { DEFAULT_PLAYER } from '../constants';
 import { logger } from '../utils/logger';
 import {
   Play,
@@ -15,7 +13,6 @@ import {
   Loader2
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { resolveTrailer } from '../services/trailerResolver';
 
 interface CustomVideoPlayerProps {
   src: string;

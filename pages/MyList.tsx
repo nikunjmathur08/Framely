@@ -7,10 +7,10 @@ const MyList: React.FC = () => {
   const { myList } = useAppStore();
 
   return (
-    <div className="relative min-h-screen bg-[#141414] pt-24">
+    <div className="relative min-h-screen bg-[#0a0a0a] pt-24">
       <Navbar />
       <div className="px-4 md:px-10">
-        <h2 className="text-white text-2xl font-semibold mb-6">My List</h2>
+        <h2 className="text-white text-2xl md:text-3xl font-bold mb-6">My List</h2>
 
         {myList.length > 0 ? (
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-y-8 gap-x-4 pb-10">

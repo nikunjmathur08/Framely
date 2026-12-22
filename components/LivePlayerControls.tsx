@@ -250,7 +250,7 @@ const LivePlayerControls: React.FC<LivePlayerControlsProps> = ({
                               role="menuitemradio"
                               aria-checked={isActive}
                               onClick={() => onSelectQuality(option.index)}
-                              className={`w-full flex items-center justify-between gap-3 px-2.5 py-1.5 rounded-lg text-xs transition cursor-pointer ${
+                              className={`w-full flex items-center justify-between gap-3 px-2.5 py-1.5 rounded-xl text-xs transition cursor-pointer ${
                                 isActive
                                   ? 'bg-white/15 text-white font-semibold'
                                   : 'text-gray-300 hover:bg-white/10 hover:text-white'

@@ -1,4 +1,4 @@
-import React, { Component, ErrorInfo, ReactNode } from 'react';
+import { Component, ErrorInfo, ReactNode } from 'react';
 
 interface Props {
   children: ReactNode;
@@ -50,13 +50,13 @@ class ErrorBoundary extends Component<Props, State> {
               We encountered an unexpected error. Please try refreshing the page.
             </p>
             {this.state.error && (
-              <pre className="mt-4 p-4 bg-red-900/20 border border-red-500/30 rounded-lg text-left text-xs text-red-300 overflow-auto max-h-32">
+              <pre className="mt-4 p-4 bg-red-900/20 border border-red-500/30 rounded-2xl text-left text-xs text-red-300 overflow-auto max-h-32">
                 {this.state.error.message}
               </pre>
             )}
             <button
               onClick={this.handleRetry}
-              className="px-8 py-3 bg-[#e50914] text-white font-semibold rounded-lg hover:bg-[#c40812] transition-colors"
+              className="px-8 py-3 bg-[#e50914] text-white font-semibold rounded-full hover:bg-[#c40812] transition-colors cursor-pointer"
             >
               Refresh Page
             </button>

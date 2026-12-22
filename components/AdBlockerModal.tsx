@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Shield, Download, Check } from 'lucide-react';
+import { X, Check } from 'lucide-react';
 
 interface AdBlockerModalProps {
   onClose: () => void;
@@ -39,14 +39,14 @@ const AdBlockerModal: React.FC<AdBlockerModalProps> = ({ onClose, onDontShowAgai
 
   return (
     <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/80 backdrop-blur-sm">
-      <div className="relative bg-[#141414] border border-white/5 rounded-lg shadow-2xl shadow-white-200/10 max-w-lg w-full mx-4 overflow-hidden">
+      <div className="relative bg-[#141414] border border-white/10 rounded-3xl shadow-2xl max-w-lg w-full mx-4 overflow-hidden">
         {/* Close button */}
         <button
           onClick={handleClose}
-          className="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors z-10"
+          className="absolute top-4 right-4 bg-white/10 hover:bg-white/20 text-white rounded-full p-2 transition-colors z-10 cursor-pointer"
           aria-label="Close"
         >
-          <X className="w-6 h-6" />
+          <X className="w-5 h-5" />
         </button>
 
         <div className="p-8">
@@ -59,7 +59,7 @@ const AdBlockerModal: React.FC<AdBlockerModalProps> = ({ onClose, onDontShowAgai
           </p>
 
           <div className="space-y-4 mb-6">
-            <div className="bg-white/5 border border-white/10 rounded-lg p-4">
+            <div className="bg-white/5 border border-white/10 rounded-2xl p-4">
               <div className="flex items-start gap-3">
                 <div className="flex-1">
                   <h3 className="text-white font-semibold mb-1">UBlock Origin Lite</h3>
@@ -68,7 +68,7 @@ const AdBlockerModal: React.FC<AdBlockerModalProps> = ({ onClose, onDontShowAgai
                     href={extensionLinks[browser]}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-block border-2 border-white/40 text-white/60 hover:text-black hover:bg-white/80 hover:text-black ease-in-out transition-all px-4 py-2 rounded-md text-sm font-medium"
+                    className="inline-block bg-neutral-200 text-black hover:bg-white font-bold shadow-[0_0_15px_rgba(229,229,229,0.15)] transition-all px-4 py-2 rounded-full text-sm"
                   >
                     Install for {browser === 'chrome' ? 'Chrome' : browser === 'firefox' ? 'Firefox' : browser === 'edge' ? 'Edge' : browser === 'safari' ? 'Safari (AdGuard)' : 'Your Browser'}
                   </a>
@@ -76,7 +76,7 @@ const AdBlockerModal: React.FC<AdBlockerModalProps> = ({ onClose, onDontShowAgai
               </div>
             </div>
 
-            <div className="bg-white/5 border border-white/10 rounded-lg p-4">
+            <div className="bg-white/5 border border-white/10 rounded-2xl p-4">
               <div className="flex items-start gap-3">
                 <div className="flex-1">
                   <h3 className="text-white font-semibold mb-1">Brave Browser</h3>
@@ -85,7 +85,7 @@ const AdBlockerModal: React.FC<AdBlockerModalProps> = ({ onClose, onDontShowAgai
                     href="https://brave.com/download/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-block border-2 border-white/40 text-white/60 hover:text-black hover:bg-white/80 hover:text-black ease-in-out transition-all px-4 py-2 rounded-md text-sm font-medium"
+                    className="inline-block bg-neutral-200 text-black hover:bg-white font-bold shadow-[0_0_15px_rgba(229,229,229,0.15)] transition-all px-4 py-2 rounded-full text-sm"
                   >
                     Download Brave
                   </a>
@@ -106,7 +106,7 @@ const AdBlockerModal: React.FC<AdBlockerModalProps> = ({ onClose, onDontShowAgai
                 className="sr-only"
               />
               <div
-                className={`w-6 h-6 rounded border-2 flex items-center justify-center transition-all ${
+                className={`w-6 h-6 rounded-md border-2 flex items-center justify-center transition-all ${
                   dontShowAgain || localStorage.getItem('adBlockerModalHidden') === 'true'
                     ? 'bg-white border-white'
                     : 'bg-transparent border-gray-600 group-hover:border-gray-500'

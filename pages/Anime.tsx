@@ -23,9 +23,9 @@ const Anime: React.FC = () => {
 
   return (
     <div
-      className="relative min-h-screen bg-[#141414]"
+      className="relative min-h-screen bg-[#0a0a0a]"
       style={{
-        backgroundImage: 'linear-gradient(to bottom, rgba(80,10,10,0.45) 0px, rgba(20,20,20,1) 500px)',
+        backgroundImage: 'linear-gradient(to bottom, rgba(80,10,10,0.4) 0px, rgba(10,10,10,1) 500px)',
         backgroundRepeat: 'no-repeat',
       }}
     >
@@ -34,7 +34,7 @@ const Anime: React.FC = () => {
       <main className="relative z-10 pt-24 md:pt-32 pb-24">
 
         {error && (
-          <div className="mx-4 md:mx-14 mb-6 rounded-lg border border-red-500/40 bg-red-900/20 p-4 text-sm text-red-300">
+          <div className="mx-4 md:mx-14 mb-6 rounded-2xl border border-red-500/40 bg-red-900/20 p-4 text-sm text-red-300">
             {error}
           </div>
         )}

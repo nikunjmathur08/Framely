@@ -47,7 +47,7 @@ const ChannelCard = memo<{ channel: LiveChannel; onSelect: (c: LiveChannel) => v
   return (
     <button
       onClick={handleClick}
-      className="card-appear group relative aspect-video rounded-lg overflow-hidden cursor-pointer bg-white/5 border border-white/5 hover:border-white/20 hover:bg-white/10 transition-colors duration-150 text-left"
+      className="card-appear group relative aspect-video rounded-2xl overflow-hidden cursor-pointer bg-white/5 border border-white/5 hover:border-white/20 hover:bg-white/10 transition-colors duration-150 text-left"
     >
       {channel.logoUrl && !imgError ? (
         <>
@@ -144,7 +144,7 @@ const ChannelPlayerModal: React.FC<ChannelPlayerModalProps> = ({ channel, onClos
         exit={{ opacity: 0, scale: 0.95, y: 10 }}
         transition={{ type: 'spring', bounce: 0.15, duration: 0.4 }}
         onClick={e => e.stopPropagation()}
-        className="relative w-full max-w-4xl bg-[#111] border border-white/10 rounded-2xl overflow-hidden shadow-2xl"
+        className="relative w-full max-w-4xl bg-[#141414] border border-white/10 rounded-3xl overflow-hidden shadow-2xl"
       >
         {/* Header */}
         <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
@@ -167,7 +167,7 @@ const ChannelPlayerModal: React.FC<ChannelPlayerModalProps> = ({ channel, onClos
               <p className="text-red-400 text-sm">{error}</p>
               <button
                 onClick={resolveEmbed}
-                className="px-4 py-2 bg-white/10 hover:bg-white/20 text-white text-xs font-medium rounded-lg transition cursor-pointer"
+                className="px-4 py-2 bg-white/10 hover:bg-white/20 text-white text-xs font-medium rounded-full transition cursor-pointer"
               >
                 Retry
               </button>
@@ -327,9 +327,9 @@ const LiveTV: React.FC = () => {
 
   return (
     <div
-      className="relative min-h-screen bg-[#141414]"
+      className="relative min-h-screen bg-[#0a0a0a]"
       style={{
-        backgroundImage: 'linear-gradient(to bottom, rgba(80,10,10,0.45) 0px, rgba(20,20,20,1) 500px)',
+        backgroundImage: 'linear-gradient(to bottom, rgba(80,10,10,0.4) 0px, rgba(10,10,10,1) 500px)',
         backgroundRepeat: 'no-repeat',
       }}
     >
@@ -385,7 +385,7 @@ const LiveTV: React.FC = () => {
           <div
             role="tablist"
             aria-label="Live TV sections"
-            className="inline-flex self-start items-center gap-1 p-1 rounded-full bg-white/5 border border-white/10"
+            className="inline-flex self-start items-center gap-1 p-1 rounded-full bg-[#141414] border border-white/10"
           >
             {(
               [
@@ -400,17 +400,17 @@ const LiveTV: React.FC = () => {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => handleSectionChange(id)}
-                  className={`relative inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs sm:text-sm transition-colors duration-150 cursor-pointer ${
+                  className={`relative inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs uppercase tracking-wider transition-colors duration-150 cursor-pointer ${
                     isSelected
-                      ? 'text-white font-semibold'
-                      : 'text-[#e5e5e5] font-medium hover:text-white'
+                      ? 'text-black font-bold'
+                      : 'text-gray-400 font-bold hover:text-white'
                   }`}
                 >
                   {isSelected && (
                     <motion.span
                       layoutId="live-section-pill"
                       transition={PILL_SPRING}
-                      className="absolute inset-0 rounded-full bg-[#7d7c7c]/70 shadow-sm"
+                      className="absolute inset-0 rounded-full bg-neutral-200 shadow-[0_0_15px_rgba(229,229,229,0.15)]"
                     />
                   )}
                   <span className="relative z-10 inline-flex items-center gap-1.5">
@@ -449,7 +449,7 @@ const LiveTV: React.FC = () => {
               transition={SECTION_TRANSITION}
             >
               {error && (
-                <div className="bg-red-900/20 border border-red-500/40 rounded-lg p-4 mb-6 text-red-300 text-sm">
+                <div className="bg-red-900/20 border border-red-500/40 rounded-2xl p-4 mb-6 text-red-300 text-sm">
                   {error}
                 </div>
               )}
@@ -458,7 +458,7 @@ const LiveTV: React.FC = () => {
                 /* Skeleton placeholders on first load */
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3">
                   {[...Array(24)].map((_, i) => (
-                    <div key={i} className="aspect-video bg-white/5 animate-pulse rounded-lg" />
+                    <div key={i} className="aspect-video bg-white/5 animate-pulse rounded-2xl" />
                   ))}
                 </div>
               ) : channels.length > 0 ? (

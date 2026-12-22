@@ -19,7 +19,7 @@ const WatchLive = lazy(() => import('./pages/WatchLive'));
 
 // Loading fallback component
 const PageLoader: React.FC = () => (
-  <div className="min-h-screen bg-[#141414] flex items-center justify-center">
+  <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center">
     <div className="w-12 h-12 border-4 border-framely-red border-t-transparent rounded-full animate-spin" />
   </div>
 );
@@ -44,7 +44,7 @@ const App: React.FC = () => {
 
   return (
     <ErrorBoundary>
-      <div className="app bg-[#141414] min-h-screen text-white" style={{ overflowX: 'clip' }}>
+      <div className="app bg-[#0a0a0a] min-h-screen text-white" style={{ overflowX: 'clip' }}>
         <Suspense fallback={<PageLoader />}>
           <Routes location={location} key={location.pathname}>
               {/* Main navigation routes */}

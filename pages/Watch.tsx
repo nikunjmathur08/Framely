@@ -461,7 +461,7 @@ const Watch: React.FC = () => {
       </div>
 
       {/* Player Section */}
-      <div className="w-full max-w-6xl mx-auto aspect-video bg-black relative shadow-2xl overflow-hidden md:mt-4 md:rounded-2xl">
+      <div className="w-full max-w-6xl mx-auto aspect-video bg-black relative shadow-2xl overflow-hidden md:mt-4 md:rounded-3xl">
         <ProtectedIframe
           src={currentSrc}
           title={displayTitle ? (mediaType === 'tv' ? `${displayTitle} - S${season} E${episode}` : displayTitle) : (mediaType === 'tv' ? 'TV Show' : 'Movie')}
@@ -479,19 +479,19 @@ const Watch: React.FC = () => {
                 {displayTitle}
               </h1>
             ) : isLoading ? (
-              <div className="h-8 sm:h-10 md:h-12 w-2/3 max-w-md bg-white/10 rounded-md animate-pulse" />
+              <div className="h-8 sm:h-10 md:h-12 w-2/3 max-w-md bg-white/10 rounded-full animate-pulse" />
             ) : null}
             {!isAnime && (
               <div className="flex flex-col md:flex-row md:items-center gap-1.5 md:gap-2 w-full md:w-auto">
                 <span className="text-[10px] sm:text-xs text-gray-500 font-bold uppercase tracking-widest md:mr-1">
                   Player
                 </span>
-                <div className="flex items-center gap-1 p-1 bg-[#141414] rounded-xl border border-white/10 overflow-x-auto scrollbar-hide w-full md:w-auto">
+                <div className="flex items-center gap-1 p-1 bg-[#141414] rounded-full border border-white/10 overflow-x-auto scrollbar-hide w-full md:w-auto">
                   {PLAYER_CONFIGS.map((player) => (
                     <button
                       key={player.id}
                       onClick={() => setPreferredPlayer(player.id)}
-                      className="relative flex-1 md:flex-none whitespace-nowrap px-2.5 sm:px-4 py-2 md:py-1.5 rounded-lg text-[10px] sm:text-[11px] uppercase font-bold tracking-wider transition-colors duration-300 outline-none cursor-pointer"
+                      className="relative flex-1 md:flex-none whitespace-nowrap px-2.5 sm:px-4 py-2 md:py-1.5 rounded-full text-[10px] sm:text-[11px] uppercase font-bold tracking-wider transition-colors duration-300 outline-none cursor-pointer"
                     >
                       <span className={`relative z-10 transition-colors duration-300 ${
                         preferredPlayer === player.id ? 'text-black' : 'text-gray-400 hover:text-white'
@@ -501,7 +501,7 @@ const Watch: React.FC = () => {
                       {preferredPlayer === player.id && (
                         <motion.div
                           layoutId="activePlayerPill"
-                          className="absolute inset-0 bg-neutral-200 rounded-lg shadow-[0_0_15px_rgba(229,229,229,0.15)]"
+                          className="absolute inset-0 bg-neutral-200 rounded-full shadow-[0_0_15px_rgba(229,229,229,0.15)]"
                           transition={{ type: 'spring', bounce: 0.2, duration: 0.6 }}
                         />
                       )}
@@ -570,7 +570,7 @@ const Watch: React.FC = () => {
                     setEpisode(1);
                     updateHistory(newSeason, 1);
                   }}
-                  className="appearance-none bg-[#1a1a1a] border border-white/10 text-white px-4 py-2 pr-10 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#e50914] cursor-pointer hover:bg-[#252525] transition-colors"
+                  className="appearance-none bg-[#1a1a1a] border border-white/10 text-white px-4 py-2 pr-10 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-[#e50914] cursor-pointer hover:bg-[#252525] transition-colors"
                 >
                   {tvDetails.seasons.map(s => (
                     <option key={s.id} value={s.season_number}>
@@ -598,7 +598,7 @@ const Watch: React.FC = () => {
                       }
                     }}
                     disabled={!released}
-                    className={`text-left p-3 sm:p-4 rounded-xl border transition-all duration-300 group relative overflow-hidden ${
+                    className={`text-left p-3 sm:p-4 rounded-2xl border transition-all duration-300 group relative overflow-hidden ${
                       active 
                         ? 'border-[#e50914] bg-[#e50914]/10 shadow-[0_0_20px_rgba(229,9,20,0.15)]' 
                         : released 

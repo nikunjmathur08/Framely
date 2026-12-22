@@ -39,7 +39,7 @@ const ContentErrorPage: React.FC<ContentErrorPageProps> = ({
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.3, duration: 0.5 }}
-          className="border-2 border-framely-red rounded-xl p-6 md:p-8 backdrop-blur-sm"
+          className="border-2 border-framely-red rounded-2xl p-6 md:p-8 backdrop-blur-sm"
         >
           <div className="flex items-start gap-4">
             <div className="text-left space-y-2">
@@ -60,7 +60,7 @@ const ContentErrorPage: React.FC<ContentErrorPageProps> = ({
         >
           <button
             onClick={() => window.location.reload()}
-            className="group relative px-12 py-4 bg-framely-gray text-black font-bold rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-[0_0_30px_rgba(229,229,229,0.4)] w-full sm:w-auto cursor-pointer"
+            className="group relative px-10 py-3 bg-neutral-200 hover:bg-white text-black font-bold rounded-full shadow-[0_0_15px_rgba(229,229,229,0.15)] transition-all duration-300 w-full sm:w-auto cursor-pointer"
           >
             <span className="flex items-center justify-center gap-2">
               Try Again
@@ -69,7 +69,7 @@ const ContentErrorPage: React.FC<ContentErrorPageProps> = ({
           
           <button
             onClick={() => navigate('/')}
-            className="group px-12 py-4 bg-white/30 text-white font-bold rounded-lg hover:border-white/40 hover:scale-105 transition-all duration-300 backdrop-blur-sm w-full sm:w-auto cursor-pointer"
+            className="group px-10 py-3 bg-white/10 border border-white/10 hover:bg-white/20 text-white font-semibold rounded-full transition-all duration-300 backdrop-blur-md w-full sm:w-auto cursor-pointer"
           >
             <span className="flex items-center justify-center gap-2">
               Go Home

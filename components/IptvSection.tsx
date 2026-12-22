@@ -19,7 +19,7 @@ const IptvChannelCard = memo<{ channel: IptvChannel; onSelect: (c: IptvChannel) 
     return (
       <button
         onClick={handleClick}
-        className="card-appear group relative aspect-video rounded-lg overflow-hidden cursor-pointer bg-white/5 border border-white/5 hover:border-white/20 hover:bg-white/10 transition-colors duration-150 text-left"
+        className="card-appear group relative aspect-video rounded-2xl overflow-hidden cursor-pointer bg-white/5 border border-white/5 hover:border-white/20 hover:bg-white/10 transition-colors duration-150 text-left"
       >
         {channel.logoUrl && !imgError ? (
           <>
@@ -61,12 +61,12 @@ const IptvChannelCard = memo<{ channel: IptvChannel; onSelect: (c: IptvChannel) 
 
         <div className="absolute top-1.5 left-1.5 flex items-center gap-1">
           {channel.country && (
-            <span className="bg-black/70 text-gray-200 text-[9px] font-semibold px-1.5 py-0.5 rounded uppercase tracking-wide">
+            <span className="bg-black/70 text-gray-200 text-[9px] font-semibold px-2 py-0.5 rounded-full uppercase tracking-wide">
               {channel.country}
             </span>
           )}
           {channel.bestQuality && (
-            <span className="bg-black/70 text-white/90 text-[9px] font-semibold px-1.5 py-0.5 rounded">
+            <span className="bg-black/70 text-white/90 text-[9px] font-semibold px-2 py-0.5 rounded-full">
               {channel.bestQuality}
             </span>
           )}
@@ -260,7 +260,7 @@ const IptvSection: React.FC = () => {
                 onChange={(e) => setSelectedCountry(e.target.value)}
                 disabled={!catalog}
                 aria-label="Filter by country"
-                className="w-full sm:w-48 bg-white/5 border border-white/10 text-white rounded-full py-2 pl-8 pr-8 text-xs focus:outline-none focus:border-white/30 transition disabled:opacity-50 cursor-pointer"
+                className="w-full sm:w-48 bg-[#1a1a1a] border border-white/10 text-white rounded-full py-2 pl-8 pr-8 text-xs focus:outline-none focus:ring-2 focus:ring-[#e50914] hover:bg-[#252525] transition disabled:opacity-50 cursor-pointer"
               >
                 <option value="all" className="bg-[#1a1a1a]">
                   All countries
@@ -334,10 +334,10 @@ const IptvSection: React.FC = () => {
             >
               <button
                 onClick={() => setSelectedCategory('all')}
-                className={`flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer border ${
+                className={`flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition cursor-pointer border ${
                   selectedCategory === 'all'
-                    ? 'bg-white text-black border-white'
-                    : 'bg-white/5 text-gray-300 border-white/10 hover:bg-white/10 hover:text-white'
+                    ? 'bg-neutral-200 text-black border-neutral-200 shadow-[0_0_15px_rgba(229,229,229,0.15)]'
+                    : 'bg-white/5 text-gray-400 border-white/10 hover:bg-white/10 hover:text-white'
                 }`}
               >
                 All
@@ -346,10 +346,10 @@ const IptvSection: React.FC = () => {
                 <button
                   key={category.id}
                   onClick={() => setSelectedCategory(category.id)}
-                  className={`flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer border ${
+                  className={`flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition cursor-pointer border ${
                     selectedCategory === category.id
-                      ? 'bg-white text-black border-white'
-                      : 'bg-white/5 text-gray-300 border-white/10 hover:bg-white/10 hover:text-white'
+                      ? 'bg-neutral-200 text-black border-neutral-200 shadow-[0_0_15px_rgba(229,229,229,0.15)]'
+                      : 'bg-white/5 text-gray-400 border-white/10 hover:bg-white/10 hover:text-white'
                   }`}
                 >
                   {category.label}
@@ -380,11 +380,11 @@ const IptvSection: React.FC = () => {
 
       {/* Error */}
       {error && (
-        <div className="bg-red-900/20 border border-red-500/40 rounded-lg p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-red-300 text-sm">
+        <div className="bg-red-900/20 border border-red-500/40 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-red-300 text-sm">
           <span>{error}</span>
           <button
             onClick={() => loadCatalog(true)}
-            className="self-start sm:self-auto px-4 py-1.5 bg-white/10 hover:bg-white/20 text-white text-xs font-medium rounded-lg transition cursor-pointer"
+            className="self-start sm:self-auto px-4 py-1.5 bg-white/10 hover:bg-white/20 text-white text-xs font-medium rounded-full transition cursor-pointer"
           >
             Retry
           </button>
@@ -400,7 +400,7 @@ const IptvSection: React.FC = () => {
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3">
             {[...Array(24)].map((_, i) => (
-              <div key={i} className="aspect-video bg-white/5 animate-pulse rounded-lg" />
+              <div key={i} className="aspect-video bg-white/5 animate-pulse rounded-2xl" />
             ))}
           </div>
         </div>

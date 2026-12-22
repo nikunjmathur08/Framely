@@ -258,12 +258,12 @@ const MovieCard: React.FC<Props> = memo(({
       }}
     >
       <motion.div
-        className={`relative bg-[#181818] rounded-md shadow-2xl ${originClass}`}
+        className={`relative bg-[#141414] rounded-2xl shadow-2xl ${originClass}`}
         initial={INITIAL_SCALE}
         whileHover={whileHoverAnimation}
         style={MOTION_DIV_STYLE}
       >
-        <div className={`relative w-full h-full rounded-md overflow-hidden ${isHovered ? "rounded-b-none shadow-md" : ""}`}>
+        <div className={`relative w-full h-full rounded-2xl overflow-hidden border border-white/10 ${isHovered ? "rounded-b-none border-b-0 shadow-md" : ""}`}>
           <div className="w-full h-full relative">
             {!disableTrailer && showYouTube && trailer ? (
               <div className="w-full h-full absolute inset-0 bg-black">
@@ -287,7 +287,7 @@ const MovieCard: React.FC<Props> = memo(({
               </div>
             ) : (
               <>
-                {!isImageLoaded && <div className="absolute inset-0 bg-[#2a2a2a] animate-pulse rounded-md" />}
+                {!isImageLoaded && <div className="absolute inset-0 bg-white/5 animate-pulse rounded-2xl" />}
                 <motion.img
                   initial={INITIAL_OPACITY}
                   animate={imageAnimateStyle}
@@ -318,7 +318,7 @@ const MovieCard: React.FC<Props> = memo(({
                   className="w-3/4 max-h-14 object-contain mb-1 drop-shadow-lg"
                 />
               ) : (
-                <span className="text-white font-extrabold text-sm md:text-base text-center drop-shadow-lg leading-tight mb-1 px-2 line-clamp-2">
+                <span className="text-white font-bold text-sm md:text-base text-center drop-shadow-lg leading-tight mb-1 px-2 line-clamp-2">
                   {displayTitle}
                 </span>
               )}
@@ -333,22 +333,22 @@ const MovieCard: React.FC<Props> = memo(({
               animate={ANIMATE_OPACITY_VISIBLE}
               exit={EXIT_OPACITY}
               transition={QUICK_FADE}
-              className="p-3 bg-[#181818] rounded-b-md absolute top-full left-0 w-full shadow-[0px_10px_20px_rgba(0,0,0,0.7)] z-50 flex flex-col gap-3"
+              className="p-3 bg-[#141414] border border-white/10 border-t-0 rounded-b-2xl absolute top-full left-0 w-full shadow-[0px_10px_20px_rgba(0,0,0,0.7)] z-50 flex flex-col gap-3"
             >
               {/* Action buttons + metadata panel */}
               <div className="flex items-center gap-1 sm:gap-2">
-                <button onClick={handlePlay} className="bg-white hover:bg-neutral-200 active:scale-90 transition-[transform,background-color] text-black rounded-full p-1 sm:p-1.5 shadow-md flex items-center justify-center w-6 h-6 sm:w-8 sm:h-8">
+                <button onClick={handlePlay} className="bg-neutral-200 hover:bg-white active:scale-90 transition-[transform,background-color] text-black rounded-full p-1 sm:p-1.5 shadow-md flex items-center justify-center w-6 h-6 sm:w-8 sm:h-8 cursor-pointer">
                   <Play className="w-3 h-3 sm:w-4 sm:h-4 fill-black translate-x-0.5" />
                 </button>
-                <button onClick={handleListToggle} className="border-2 border-gray-500 text-gray-300 hover:border-white hover:text-white active:scale-90 transition-[transform,border-color,color] rounded-full w-6 h-6 sm:w-8 sm:h-8 flex items-center justify-center bg-[#2a2a2a]/60" title="Add to My List">
+                <button onClick={handleListToggle} className="border border-white/15 text-white hover:border-white/30 hover:bg-white/20 active:scale-90 transition-[transform,border-color,background-color] rounded-full w-6 h-6 sm:w-8 sm:h-8 flex items-center justify-center bg-white/10 cursor-pointer" title="Add to My List">
                   {added ? <Check className="w-3 h-3 sm:w-4 sm:h-4" /> : <Plus className="w-3 h-3 sm:w-4 sm:h-4" />}
                 </button>
-                <button onClick={handleMoreInfoClick} className="border-2 border-gray-500 text-gray-300 hover:border-white hover:text-white active:scale-90 transition-[transform,border-color,color] rounded-full w-6 h-6 sm:w-8 sm:h-8 ml-auto flex items-center justify-center bg-[#2a2a2a]/60" title="More Info">
+                <button onClick={handleMoreInfoClick} className="border border-white/15 text-white hover:border-white/30 hover:bg-white/20 active:scale-90 transition-[transform,border-color,background-color] rounded-full w-6 h-6 sm:w-8 sm:h-8 ml-auto flex items-center justify-center bg-white/10 cursor-pointer" title="More Info">
                   <ChevronDown className="w-3 h-3 sm:w-4 sm:h-4" />
                 </button>
               </div>
               <div className="flex items-center gap-1 sm:gap-2 text-[9px] sm:text-[10px] font-semibold flex-wrap">
-                <span className="text-[#46d369]">{(movie.vote_average * 10).toFixed(0)}% Match</span>
+                <span className="text-green-500">{(movie.vote_average * 10).toFixed(0)}% Match</span>
                 <span className="text-gray-400 border border-gray-500 px-1 rounded-[2px] text-[9px]">HD</span>
                 {(movie.runtime || movie.number_of_seasons) ? (
                   <span className="text-gray-400">

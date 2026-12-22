@@ -108,10 +108,10 @@ const TvDetails: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#141414]">
+      <div className="min-h-screen bg-[#0a0a0a]">
         <Navbar />
         <div className="pt-20 px-4 md:px-10">
-          <Skeleton className="w-full h-[60vh] rounded-lg" />
+          <Skeleton className="w-full h-[60vh] rounded-3xl" />
           <div className="mt-8 space-y-4">
             <Skeleton className="h-10 w-1/3" />
             <Skeleton className="h-6 w-2/3" />
@@ -124,7 +124,7 @@ const TvDetails: React.FC = () => {
 
   if (!show) {
     return (
-      <div className="min-h-screen bg-[#141414] flex items-center justify-center">
+      <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center">
         <Navbar />
         <div className="text-center">
           <h1 className="text-2xl font-bold text-white mb-4">TV Show not found</h1>
@@ -137,7 +137,7 @@ const TvDetails: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#141414]">
+    <div className="min-h-screen bg-[#0a0a0a]">
       <Navbar />
       
       {/* Hero Section */}
@@ -170,8 +170,8 @@ const TvDetails: React.FC = () => {
             className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#141414] via-[#141414]/60 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#141414] via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/60 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a0a] via-transparent to-transparent" />
         
         {/* Back Button */}
         <button 
@@ -221,7 +221,7 @@ const TvDetails: React.FC = () => {
 
           <div className="flex flex-wrap gap-2 mb-6">
             {genres.slice(0, 4).map((genre, idx) => (
-              <span key={idx} className="px-3 py-1 bg-white/10 rounded-full text-xs font-medium text-white">
+              <span key={idx} className="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs font-medium text-gray-200">
                 {genre}
               </span>
             ))}
@@ -231,14 +231,14 @@ const TvDetails: React.FC = () => {
           <div className="flex flex-wrap gap-4">
             <Link 
               to={`/watch/tv/${show.id}`}
-              className="flex items-center gap-2 px-8 py-3 bg-white text-black font-bold rounded-md hover:bg-gray-200 transition"
+              className="flex items-center gap-2 px-7 py-2.5 bg-neutral-200 text-black font-bold rounded-full hover:bg-white shadow-[0_0_15px_rgba(229,229,229,0.15)] transition"
             >
               <Play className="w-5 h-5 fill-current" />
               Play
             </Link>
             <button
               onClick={() => inList ? removeFromList(show.id) : addToList(show)}
-              className="flex items-center gap-2 px-6 py-3 bg-white/20 backdrop-blur-sm text-white font-semibold rounded-md hover:bg-white/30 transition"
+              className="flex items-center gap-2 px-6 py-2.5 bg-white/10 border border-white/10 backdrop-blur-md text-white font-semibold rounded-full hover:bg-white/20 transition cursor-pointer"
             >
               {inList ? <Check className="w-5 h-5" /> : <Plus className="w-5 h-5" />}
               {inList ? 'In My List' : 'Add to List'}
@@ -275,7 +275,7 @@ const TvDetails: React.FC = () => {
                     <Link
                       key={season.id}
                       to={`/watch/tv/${show.id}?season=${season.season_number}`}
-                      className="group bg-white/5 rounded-lg overflow-hidden hover:bg-white/10 transition"
+                      className="group bg-white/5 border border-white/10 rounded-2xl overflow-hidden hover:bg-white/10 hover:border-white/30 transition"
                     >
                       {season.poster_path && (
                         <img
@@ -299,7 +299,7 @@ const TvDetails: React.FC = () => {
 
           {/* Sidebar */}
           <div className="lg:col-span-1">
-            <div className="bg-white/5 rounded-xl p-6 space-y-4">
+            <div className="bg-white/5 border border-white/10 rounded-2xl p-6 space-y-4">
               <h3 className="text-lg font-semibold text-white">Show Info</h3>
               
               {show.first_air_date && (
@@ -346,7 +346,7 @@ const TvDetails: React.FC = () => {
                   to={`/tv/${rec.id}/${generateSlug(rec.name || rec.title || '')}`}
                   className="group"
                 >
-                  <article className="relative aspect-[2/3] rounded-lg overflow-hidden bg-gray-800">
+                  <article className="relative aspect-[2/3] rounded-2xl overflow-hidden bg-white/5 border border-white/10 group-hover:border-white/30 transition-colors">
                     <img
                       src={getImageUrl(rec.poster_path, 'w342')}
                       alt={rec.name || rec.title || 'TV show poster'}
