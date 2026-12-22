@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { getImageUrl } from "../services/tmdb";
+import { getImageSrcSet, getImageUrl } from "../services/tmdb";
 import { BannerProps } from "../types";
 import { ChevronLeft, ChevronRight, Info, Play, Volume2, VolumeX } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -118,7 +118,15 @@ const Banner: React.FC<BannerProps> = ({ movies, movie: singleMovie, loading }) 
     const nextItem = items[(safeIndex + 1) % items.length];
     if (nextItem?.backdrop_path) {
       const img = new Image();
-      img.src = getImageUrl(nextItem.backdrop_path, "original");
+      const srcSet = getImageSrcSet(nextItem.backdrop_path, [
+        { size: "w780", width: 780 },
+        { size: "w1280", width: 1280 },
+      ]);
+      if (srcSet) {
+        img.srcset = srcSet;
+        img.sizes = "(max-width: 767px) calc(100vw - 2rem), calc(100vw - 7rem)";
+      }
+      img.src = getImageUrl(nextItem.backdrop_path, "w1280");
     }
   }, [hasMultiple, items, safeIndex]);
 
@@ -322,17 +330,27 @@ const Banner: React.FC<BannerProps> = ({ movies, movie: singleMovie, loading }) 
     >
       {/* Cross-fading Backdrop Images */}
       <AnimatePresence initial={false}>
-        <motion.div
-          key={`backdrop-${activeMovie.id}`}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute inset-0 bg-cover bg-top"
-          style={{
-            backgroundImage: `url(${getImageUrl(activeMovie.backdrop_path, "original")})`,
-          }}
-        />
+        {activeMovie.backdrop_path && (
+          <motion.img
+            key={`backdrop-${activeMovie.id}`}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            src={getImageUrl(activeMovie.backdrop_path, "w1280")}
+            srcSet={getImageSrcSet(activeMovie.backdrop_path, [
+              { size: "w780", width: 780 },
+              { size: "w1280", width: 1280 },
+            ])}
+            sizes="(max-width: 767px) calc(100vw - 2rem), calc(100vw - 7rem)"
+            alt=""
+            aria-hidden="true"
+            loading="eager"
+            decoding="async"
+            fetchPriority={safeIndex === 0 ? "high" : "auto"}
+            className="absolute inset-0 w-full h-full object-cover object-top pointer-events-none select-none"
+          />
+        )}
       </AnimatePresence>
 
       {/* Active Slide Trailer */}
@@ -431,8 +449,10 @@ const Banner: React.FC<BannerProps> = ({ movies, movie: singleMovie, loading }) 
           >
             {logoPath ? (
               <img
-                src={getImageUrl(logoPath, "original")}
+                src={getImageUrl(logoPath, "w500")}
                 alt={activeMovie.title || activeMovie.name || activeMovie.original_name}
+                loading="eager"
+                decoding="async"
                 className={`w-full object-contain object-left drop-shadow-2xl transition-all duration-700 ${
                   isPlaying
                     ? "max-w-[160px] sm:max-w-[200px] md:max-w-[260px]"

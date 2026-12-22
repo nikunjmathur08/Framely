@@ -20,6 +20,33 @@ const TMDB_BASE_URL = 'https://api.themoviedb.org/3';
 // Number of items per category to fetch full details for (visible on initial render)
 const ITEMS_TO_ENRICH = 6;
 
+// TMDB's append_to_response=images returns every poster, backdrop and logo of a title in every
+// language: hundreds of records per title, and most of this endpoint's response. The client only
+// ever uses one logo (the English one, otherwise the first), so that is the one we forward.
+function keepOnlyUsedImages(detail: any) {
+  if (!detail?.images) return detail;
+  const logos: any[] = detail.images.logos || [];
+  const logo = logos.find((l) => l.iso_639_1 === 'en') || logos[0];
+  return { ...detail, images: { logos: logo ? [logo] : [] } };
+}
+
+function shuffleItems(items: any[]): any[] {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+// Keep items with a logo at the front so unenriched items (beyond ITEMS_TO_ENRICH)
+// don't get shuffled into the initially visible slots of a row.
+function shuffleWithLogosFirst(items: any[]): any[] {
+  const withLogo = items.filter((item) => item?.images?.logos?.length > 0);
+  const withoutLogo = items.filter((item) => !(item?.images?.logos?.length > 0));
+  return [...shuffleItems(withLogo), ...shuffleItems(withoutLogo)];
+}
+
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   // CORS
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -106,7 +133,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const detailsResults = await Promise.all(detailPromises);
     const detailsMap = new Map();
     detailsResults.forEach(detail => {
-      if (detail) detailsMap.set(detail.id, detail);
+      if (detail) detailsMap.set(detail.id, keepOnlyUsedImages(detail));
     });
 
     const finalData: any = {};
@@ -115,26 +142,31 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     });
 
     // Combine upcoming movies and TV into a single "upcoming" list
-    finalData.upcoming = [
+    finalData.upcoming = shuffleWithLogosFirst([
       ...(finalData.upcomingMovies || []),
       ...(finalData.upcomingTV || [])
-    ].sort(() => Math.random() - 0.5); // Shuffle mixed content
+    ]);
 
     // Combine language-specific content
-    finalData.hindi = [
+    finalData.hindi = shuffleWithLogosFirst([
       ...(finalData.hindiMovies || []),
       ...(finalData.hindiTV || [])
-    ].sort(() => Math.random() - 0.5);
+    ]);
 
-    finalData.korean = [
+    finalData.korean = shuffleWithLogosFirst([
       ...(finalData.koreanMovies || []),
       ...(finalData.koreanTV || [])
-    ].sort(() => Math.random() - 0.5);
+    ]);
 
-    finalData.japanese = [
+    finalData.japanese = shuffleWithLogosFirst([
       ...(finalData.japaneseMovies || []),
       ...(finalData.japaneseTV || [])
-    ].sort(() => Math.random() - 0.5);
+    ]);
+
+    // The client renders the combined lists above; don't send their inputs a second time.
+    for (const key of ['upcomingMovies', 'upcomingTV', 'hindiMovies', 'hindiTV', 'koreanMovies', 'koreanTV', 'japaneseMovies', 'japaneseTV']) {
+      delete finalData[key];
+    }
 
     log('✅ Homepage data ready (optimized)');
     return res.status(200).json(finalData);
